@@ -5,6 +5,7 @@ import {
   Terminal,
 } from 'lucide-react';
 import { UnifiedWorkbench } from '@/components/UnifiedWorkbench';
+import { HeroCinemaBackdrop } from '@/components/HeroCinemaBackdrop';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const RISK_CASES = [
@@ -39,35 +40,11 @@ const RISK_CASES = [
 ];
 
 export default function HomePage() {
-  const heroImageSrc = `${SITE_CONFIG.basePath}/hero-studio.jpg`;
-
   return (
     <div className="w-full">
-      {/* 1. Full-bleed Architectural Obsidian Hero Stage (y = 0 behind borderless header) */}
+      {/* 1. Full-bleed Architectural Obsidian Cinema Hero Stage (y = 0 behind borderless header) */}
       <section className="relative overflow-hidden bg-[#050C18] text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:h-[740px] flex items-center">
-        {/* Bespoke Studio Visual anchored cleanly to right-bottom */}
-        <img
-          src={heroImageSrc}
-          alt="화장품 세럼 보틀, 무지 단상자, 코발트 광학 프리즘 스튜디오 비주얼"
-          className="absolute inset-0 w-full h-full object-cover object-right-bottom opacity-95 pointer-events-none select-none"
-        />
-        {/* Clean directional luminance clearing on left so white typography hits crisp WCAG AAA contrast */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(95deg, rgba(5,12,24,0.96) 0%, rgba(5,12,24,0.86) 42%, rgba(5,12,24,0.22) 68%, rgba(5,12,24,0.06) 100%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(5,12,24,1) 0%, rgba(5,12,24,0) 100%)',
-          }}
-        />
+        <HeroCinemaBackdrop />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 w-full">
           <div className="max-w-2xl space-y-6">
