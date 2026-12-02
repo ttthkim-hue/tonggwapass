@@ -80,9 +80,23 @@ export default function RootLayout({
         '@type': 'Dataset',
         name: 'TonggwaPass Korean KC / MFDS 2026 / US FDA MoCRA INCI Compliance Ruleset',
         description:
-          'Open deterministic JSON datasets for Korean KC/Radio/Children/Food-Contact import rules, 2026 MFDS advertising law & AI virtual expert ban, and K-Beauty KCID-to-INCI/UNII cosmetic ingredient mapping.',
+          'Non-commercial open deterministic JSON datasets (CC-BY-4.0) for Korean KC/Radio/Children/Food-Contact import rules, 2026 MFDS advertising law & AI virtual expert ban, and K-Beauty KCID-to-INCI/UNII cosmetic ingredient mapping.',
         url: `${SITE_CONFIG.siteUrl}/api-docs/`,
+        version: '2.3.0',
+        dateModified: SITE_CONFIG.updatedDate,
+        isAccessibleForFree: true,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        creator: {
+          '@type': 'Organization',
+          name: 'TonggwaPass Contributors',
+          url: SITE_CONFIG.repoUrl,
+        },
         distribution: [
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/provenance.json`,
+          },
           {
             '@type': 'DataDownload',
             encodingFormat: 'application/json',
@@ -97,6 +111,11 @@ export default function RootLayout({
             '@type': 'DataDownload',
             encodingFormat: 'application/json',
             contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/kc-rules.json`,
+          },
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/fda-claims.json`,
           },
         ],
       },

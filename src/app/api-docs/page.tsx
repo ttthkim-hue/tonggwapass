@@ -38,6 +38,16 @@ const ENDPOINTS = [
     desc: '구매대행 특례 기준 및 법정 한글표시사항 항목 JSON',
   },
   {
+    name: '데이터 출처·SHA-256 무결성 매니페스트 (provenance.json)',
+    url: `${SITE_CONFIG.siteUrl}/api/v1/provenance.json`,
+    desc: '4종 데이터셋 SHA-256 해시, 법령 출처, CC-BY-4.0 출처 귀속 증빙 JSON',
+  },
+  {
+    name: 'AI 플러그인 매니페스트 (ai-plugin.json)',
+    url: `${SITE_CONFIG.siteUrl}/.well-known/ai-plugin.json`,
+    desc: '한국 공공 AI(모두의 AI 등) 및 민간 AI 플랫폼 연계용 표준 플러그인 선언',
+  },
+  {
     name: '미국 FDA Drug Claim · 21 CFR 701 룰셋',
     url: `${SITE_CONFIG.siteUrl}/api/v1/fda-claims.json`,
     desc: 'FDA Warning Letter 단골 적발 문구 및 안전 영문 대체안 JSON',

@@ -1,0 +1,21 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0) — Structured Datasets
+
+All structured regulatory JSON datasets published under `public/api/v1/`
+(`ingredients.json`, `mfds-rules.json`, `kc-rules.json`, `fda-claims.json`,
+and `provenance.json`) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0):
+
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+You are free to:
+  - Share: copy and redistribute the datasets in any medium or format, including
+    public AI platforms, RAG knowledge bases, and AI agent workflows.
+  - Adapt: remix, transform, and build upon the datasets for any purpose.
+
+Under the following terms:
+  - Attribution: You must give appropriate credit to "TonggwaPass (통과패스)",
+    provide a link to https://ttthkim-hue.github.io/tonggwapass/ and this
+    license, and indicate if changes were made.
+
+Software source code (`src/`, `mcp/`, `scripts/`) remains licensed under the
+MIT License (see `LICENSE`).

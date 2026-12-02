@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "TonggwaPass (통과패스)",
+  "version": "2.3.0",
+  "updatedDate": "2026-12-02",
+  "nonCommercialPublicUtility": true,
+  "monetizationStatus": "disabled_non_commercial_open_source",
+  "codeLicense": "MIT",
+  "datasetLicense": "CC-BY-4.0",
+  "datasetLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "citationUrl": "https://github.com/ttthkim-hue/tonggwapass/blob/main/CITATION.cff",
+  "repositoryUrl": "https://github.com/ttthkim-hue/tonggwapass",
+  "homepageUrl": "https://ttthkim-hue.github.io/tonggwapass/",
+  "attributionFormat": "TonggwaPass (통과패스), Korean Regulatory Pre-Screening Open Dataset (CC-BY-4.0), https://ttthkim-hue.github.io/tonggwapass/",
+  "publicAiInteroperability": {
+    "llmsTxt": "https://ttthkim-hue.github.io/tonggwapass/llms.txt",
+    "llmsFullTxt": "https://ttthkim-hue.github.io/tonggwapass/llms-full.txt",
+    "openapi": "https://ttthkim-hue.github.io/tonggwapass/openapi.json",
+    "agentCard": "https://ttthkim-hue.github.io/tonggwapass/.well-known/agent-card.json",
+    "aiPlugin": "https://ttthkim-hue.github.io/tonggwapass/.well-known/ai-plugin.json",
+    "mcpServer": "https://github.com/ttthkim-hue/tonggwapass/blob/main/mcp/tonggwapass-mcp.mjs",
+    "targetEcosystems": [
+      "Korea Public AI (모두의 AI / SKT·Kakao·KT Agent Ecosystem)",
+      "Model Context Protocol (Claude / Cursor / Antigravity)",
+      "OpenAI / Gemini / Perplexity / Naver AI Search"
+    ]
+  },
+  "bundleSha256": "7e0736c7dc0a4714c9bab8fdc7f7bf05572d8d8483399255d5857ef7915908f0",
+  "datasets": [
+    {
+      "id": "k-beauty-inci-db",
+      "title": "K-Beauty Korean (KCID) to PCPC INCI / FDA UNII / EU Allergen / US OTC Mapping DB",
+      "url": "https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json",
+      "bytes": 25206,
+      "sha256": "c6efa3ecb4f979d7557f6e98b79c2cb799a0061b231d41e0cfe1e9734fb9b3da",
+      "recordCount": 143,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "statutorySources": [
+        "대한화장품협회 화장품 성분사전(KCID)",
+        "PCPC International Cosmetic Ingredient Dictionary (INCI)",
+        "US FDA GSRS UNII & OTC Sunscreen Monograph",
+        "EU Regulation (EC) No 1223/2009 Annex III Fragrance Allergens"
+      ]
+    },
+    {
+      "id": "mfds-2026-ad-rules",
+      "title": "2026 Korean MFDS Food/Supplement/Cosmetic Advertising Law & AI Virtual Expert Ban Ruleset",
+      "url": "https://ttthkim-hue.github.io/tonggwapass/api/v1/mfds-rules.json",
+      "bytes": 14731,
+      "sha256": "50db27d24ff47c71995af6f13860a73889acc2063dda35db2af6379ee28f0f71",
+      "recordCount": 13,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "statutorySources": [
+        "화장품법 제13조 및 시행규칙 별표5",
+        "식품 등의 표시·광고에 관한 법률 제8조",
+        "식품의약품안전처 2026 AI 가상 의사·약사·전문가 부당광고 단속 지침"
+      ]
+    },
+    {
+      "id": "korea-import-4law-kc-rules",
+      "title": "Korean Import & Buying-Agent 4-Law Pre-Screening Ruleset (KC/Radio/Children/Food-Contact)",
+      "url": "https://ttthkim-hue.github.io/tonggwapass/api/v1/kc-rules.json",
+      "bytes": 9126,
+      "sha256": "0628e28c0883a9b37db2cedd0dc5ef9db7cda8a55d0582fbd19f9b9fd19f47ec",
+      "recordCount": 12,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "statutorySources": [
+        "전기용품 및 생활용품 안전관리법(전안법)",
+        "전파법 제58조의2 및 제84조",
+        "어린이제품 안전 특별법",
+        "수입식품안전관리 특별법"
+      ]
+    },
+    {
+      "id": "us-fda-mocra-drug-claims",
+      "title": "US FDA MoCRA 21 CFR 701 Cosmetic Labeling Checklist & FD&C Act Sec. 201(g) Drug Claim Patterns",
+      "url": "https://ttthkim-hue.github.io/tonggwapass/api/v1/fda-claims.json",
+      "bytes": 5186,
+      "sha256": "0bfd500eaa1203baeac6cc7d7ec79d3373581b5d93eac4272f6d79f5871deff2",
+      "recordCount": 13,
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "attributionRequired": true,
+      "statutorySources": [
+        "US FD&C Act Section 201(g) & MoCRA (2022)",
+        "21 CFR Part 701 Cosmetic Labeling",
+        "US FDA Warning Letters Public Archive"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use TonggwaPass datasets, deterministic compliance rulesets, or MCP server in AI agents, RAG pipelines, public AI services, or research, please cite this project as below."
+type: dataset
+title: "TonggwaPass (통과패스): Deterministic Korean E-Commerce, MFDS 2026, and US FDA MoCRA / EU INCI Regulatory Pre-Screening Dataset & MCP Server"
+version: "2.3.0"
+date-released: "2026-12-02"
+authors:
+  - name: "TonggwaPass Contributors"
+repository-code: "https://github.com/ttthkim-hue/tonggwapass"
+url: "https://ttthkim-hue.github.io/tonggwapass/"
+license: "MIT"
+keywords:
+  - korea-regulatory-compliance
+  - kc-certification
+  - mfds-2026
+  - fda-mocra
+  - k-beauty-inci
+  - mcp-server
+  - llms-txt
+  - open-dataset
+  - korean-public-ai
+abstract: >-
+  Free, non-commercial, zero-server-transmission Korean regulatory pre-screening
+  web application, curated machine-readable JSON datasets (CC-BY-4.0), and
+  zero-dependency stdio MCP server (MIT) covering Korean KC/Radio/Children/Food-Contact
+  import rules, 2026 Korean MFDS advertising law and AI virtual expert bans, and
+  K-Beauty Korean-to-INCI/UNII/EU-allergen/US-FDA-MoCRA export labeling.

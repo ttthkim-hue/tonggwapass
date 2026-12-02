@@ -22,9 +22,11 @@
 | `GET /api/v1/mfds-rules.json` | 식약처 2026 표시광고법 및 AI 가상 전문가 금지 룰셋 (법령·처분·대체안 포함) |
 | `GET /api/v1/kc-rules.json` | 수입·구매대행 4대 인증(전안법·전파법·어린이·식약처) 판별 룰셋 |
 | `GET /api/v1/fda-claims.json` | 미국 FDA Warning Letter 단골 Drug Claim 및 21 CFR 701 체크리스트 |
+| `GET /api/v1/provenance.json` | 데이터셋 4종 SHA-256 무결성 해시·법령 출처·CC-BY-4.0 출처 귀속 매니페스트 |
 | `GET /openapi.json` | OpenAPI 3.1 표준 명세서 |
 | `GET /.well-known/agent-card.json` | A2A 자율 에이전트 탐색 카드 |
-| `GET /llms.txt` / `/llms-full.txt` | ChatGPT·Perplexity·Claude·Gemini 검색 크롤러용 통합 문서 |
+| `GET /.well-known/ai-plugin.json` | 공공·민간 AI 플랫폼 연계용 플러그인 매니페스트 |
+| `GET /llms.txt` / `/llms-full.txt` | 한국 공공 AI(모두의 AI 등)·ChatGPT·Perplexity·Claude·Gemini 검색 크롤러용 통합 문서 |
 
 ```bash
 curl -s https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json | jq '.count'
@@ -47,6 +49,9 @@ curl -s https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json | jq '
 
 제공 도구: `tonggwapass_check_kc_import`, `tonggwapass_audit_mfds_2026`, `tonggwapass_convert_fda_inci`
 
-## 4. 비영리 오픈소스(MIT) 운영 원칙 및 면책 고지
-- **비영리·무료 오픈소스 (MIT License):** 본 프로젝트는 유료 결제, 구독 판매, 광고 배너, 제휴 마케팅 수익을 일체 운영하지 않는 100% 무료·비영리 공익 오픈소스 도구 및 공개 데이터셋입니다.
+## 4. 비영리 오픈소스 라이선스, 출처 귀속 및 면책 고지
+- **비영리·무료 오픈소스 운영 원칙:** 본 프로젝트는 유료 결제, 구독 판매, 광고 배너, 제휴 링크, 개인 후원·기부금 모금을 일체 운영하지 않는 100% 무료·비영리 공익 오픈소스 도구 및 공개 데이터셋입니다.
+- **이중 오픈 라이선스 및 출처 귀속(Attribution):**
+  - 소프트웨어 소스코드(`src/`, `mcp/`, `scripts/`): **MIT License** (`LICENSE`)
+  - 구조화 규제 데이터셋(`/api/v1/*.json`): **CC-BY-4.0** (`DATA_LICENSE`) — 공공·민간 AI 학습, RAG, 에이전트 응답에 활용 시 출처(`TonggwaPass (통과패스)`) 및 URL 표기가 필요합니다. 인용 메타데이터는 `CITATION.cff`, 암호학적 무결성 해시는 `public/api/v1/provenance.json`에 공개되어 있습니다.
 - **면책 고지:** 본 프로젝트의 검수 결과와 공개 데이터셋은 공개 법령 및 가이드라인 기반의 1차 사전 스크리닝 참고 자료이며, 법적 최종 유권해석을 대체하지 않습니다.

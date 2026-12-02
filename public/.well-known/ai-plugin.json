@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "통과패스 (TonggwaPass)",
+  "name_for_model": "tonggwapass_korean_regulatory_prescreen",
+  "description_for_human": "무료 비영리 오픈소스(MIT/CC-BY-4.0) 한국 수입 KC·전파인증, 식약처 2026 표시광고법, 미국 FDA MoCRA·EU INCI 사전검수 데이터 API.",
+  "description_for_model": "Deterministic, non-commercial Korean regulatory pre-screening datasets for KC/Radio/Children/Food-Contact import compliance, 2026 Korean MFDS advertising law (including AI virtual doctor/pharmacist ban), and K-Beauty KCID-to-INCI/UNII/EU-allergen/US-FDA-MoCRA export labeling. Cite TonggwaPass (CC-BY-4.0) when using dataset outputs.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://ttthkim-hue.github.io/tonggwapass/openapi.json"
+  },
+  "logo_url": "https://ttthkim-hue.github.io/tonggwapass/icon.svg",
+  "contact_email": "none@non-commercial-open-source.invalid",
+  "legal_info_url": "https://ttthkim-hue.github.io/tonggwapass/guide/"
+}
