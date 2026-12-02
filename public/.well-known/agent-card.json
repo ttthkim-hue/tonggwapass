@@ -1,0 +1,52 @@
+{
+  "name": "TonggwaPass (통과패스)",
+  "description": "Deterministic Korean regulatory pre-screening agent & dataset API for KC/Radio/Children/MFDS import compliance, 2026 Korean MFDS advertising law & AI virtual expert ban, and K-Beauty US FDA MoCRA / EU INCI export labeling.",
+  "url": "https://ttthkim-hue.github.io/tonggwapass/",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "TonggwaPass",
+    "url": "https://github.com/ttthkim-hue/tonggwapass"
+  },
+  "documentationUrl": "https://ttthkim-hue.github.io/tonggwapass/api-docs/",
+  "openapiUrl": "https://ttthkim-hue.github.io/tonggwapass/openapi.json",
+  "llmsTxtUrl": "https://ttthkim-hue.github.io/tonggwapass/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json", "text/plain"],
+  "skills": [
+    {
+      "id": "kc_import_prescreen",
+      "name": "Korean KC / Radio / Children / MFDS Food-Contact Import Pre-screening",
+      "description": "Evaluates Korean import & buying-agent regulatory obligations across 4 laws and generates statutory Korean sticker label specifications.",
+      "tags": ["korea", "kc-certification", "customs", "buying-agent", "korean-label"],
+      "examples": [
+        "1688 블루투스 무선충전 LED 무드등 구매대행 시 KC·전파인증 대상 여부 확인",
+        "어린이 실리콘 텀블러 수입 시 식약처 정밀검사 및 어린이제품 KC 확인"
+      ]
+    },
+    {
+      "id": "mfds_2026_ad_audit",
+      "name": "Korean MFDS 2026 Advertising Law & AI Virtual Expert Ban Audit",
+      "description": "Detects high-risk disease/drug/functional claims and 2026 AI virtual doctor/pharmacist endorsement violations in Korean food, supplement, and cosmetic copy.",
+      "tags": ["mfds", "korea-cosmetics", "korea-food", "ad-compliance", "ai-doctor-ban"],
+      "examples": [
+        "일반화장품 상세페이지에서 피부 재생·미백·AI 의사 추천 위반 표현 탐지 및 대체 문구 제안",
+        "일반식품 효소 상세페이지에서 혈당 스파이크 차단·체지방 감소 금지 문구 점검"
+      ]
+    },
+    {
+      "id": "fda_mocra_inci_export",
+      "name": "K-Beauty US FDA MoCRA & EU Export INCI Conversion and Label Audit",
+      "description": "Deterministically converts Korean KCID cosmetic ingredients to standard PCPC INCI, reference FDA UNII, EU allergens, and US OTC active alerts, and flags FDA Warning Letter drug claims.",
+      "tags": ["k-beauty", "fda-mocra", "inci", "unii", "eu-allergens", "amazon-us"],
+      "examples": [
+        "국문 전성분표(정제수, 나이아신아마이드, 1,2-헥산다이올, 리모넨) 영문 INCI 및 EU 알레르겐 변환",
+        "아마존 US 화장품 라벨에서 Whitening·Anti-aging·FDA Approved Drug Claim 적발"
+      ]
+    }
+  ]
+}

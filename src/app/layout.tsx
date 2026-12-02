@@ -61,18 +61,46 @@ export default function RootLayout({
 }>) {
   const softwareJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: '통과패스 (TonggwaPass)',
-    url: SITE_CONFIG.siteUrl,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    inLanguage: 'ko-KR',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'KRW',
-    },
-    description: SITE_CONFIG.tagline,
+    '@graph': [
+      {
+        '@type': 'WebApplication',
+        name: '통과패스 (TonggwaPass)',
+        url: SITE_CONFIG.siteUrl,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        inLanguage: ['ko-KR', 'en-US'],
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'KRW',
+        },
+        description: SITE_CONFIG.tagline,
+      },
+      {
+        '@type': 'Dataset',
+        name: 'TonggwaPass Korean KC / MFDS 2026 / US FDA MoCRA INCI Compliance Ruleset',
+        description:
+          'Open deterministic JSON datasets for Korean KC/Radio/Children/Food-Contact import rules, 2026 MFDS advertising law & AI virtual expert ban, and K-Beauty KCID-to-INCI/UNII cosmetic ingredient mapping.',
+        url: `${SITE_CONFIG.siteUrl}/api-docs/`,
+        distribution: [
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/ingredients.json`,
+          },
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/mfds-rules.json`,
+          },
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'application/json',
+            contentUrl: `${SITE_CONFIG.siteUrl}/api/v1/kc-rules.json`,
+          },
+        ],
+      },
+    ],
   };
 
   return (

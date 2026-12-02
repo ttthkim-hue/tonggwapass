@@ -46,7 +46,7 @@ interface DrugClaimRule {
   safeAlternative: string;
 }
 
-const FDA_DRUG_CLAIM_RULES: DrugClaimRule[] = [
+export const FDA_DRUG_CLAIM_RULES: DrugClaimRule[] = [
   {
     id: 'fda_anti_aging',
     category: 'FDA Drug Claim (생리적 노화 방지 오인)',

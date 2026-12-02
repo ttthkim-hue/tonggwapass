@@ -59,7 +59,7 @@ const ALL_CATEGORIES: MfdsCategory[] = [
 const FOOD_ALL: MfdsCategory[] = ['general_food', 'health_food'];
 const COSMETIC_ALL: MfdsCategory[] = ['general_cosmetic', 'functional_cosmetic'];
 
-const MFDS_RULES: MfdsRule[] = [
+export const MFDS_RULES: MfdsRule[] = [
   // 1. 2026 하반기 신설: AI 가상 전문가(의사·약사·교수) 추천·보증 금지
   {
     id: 'ai_virtual_expert',

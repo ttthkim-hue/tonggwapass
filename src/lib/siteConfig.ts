@@ -4,12 +4,16 @@ export const SITE_CONFIG = {
   tagline: '수입 인증·식약처 심의·미국 FDA 수출 라벨을 10초 만에 사전 검수하는 셀러·브랜드 전용 규제 통과 도구',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://ttthkim-hue.github.io/tonggwapass',
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
-  leadWebhookUrl: process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL || '',
+  leadWebhookUrl:
+    process.env.NEXT_PUBLIC_LEAD_WEBHOOK_URL ||
+    'https://formsubmit.co/ajax/10560f126bc95617b594d751a9cad6fe',
   kakaoChatUrl: process.env.NEXT_PUBLIC_KAKAO_CHAT_URL || '',
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
   naverVerification: process.env.NEXT_PUBLIC_NAVER_VERIFICATION || '',
-  googleVerification: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION || '',
-  updatedDate: '2026-12-01',
+  googleVerification:
+    process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ||
+    'W5b2Vowmo1QyKHRTYd23dNAxTysBxc2p0oDPQWDMb9I',
+  updatedDate: '2026-12-02',
 } as const;
 
 export type TrackId = 'kc_label' | 'mfds_check' | 'fda_mocra';

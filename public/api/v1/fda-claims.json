@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "updated": "2026-12-02",
+  "source": "https://ttthkim-hue.github.io/tonggwapass/fda-mocra/",
+  "ruleCount": 8,
+  "drugClaimRules": [
+    {
+      "id": "fda_anti_aging",
+      "category": "FDA Drug Claim (생리적 노화 방지 오인)",
+      "severity": "critical",
+      "pattern": "\\b(?:anti[\\s-]?aging|reverses?\\s+aging|stops?\\s+aging|eliminates?\\s+wrinkles?|wrinkle\\s+removal|removes?\\s+wrinkles?)\\b",
+      "flags": "gi",
+      "rule": "FD&C Act Sec. 201(g): 인체 구조·기능 변화(노화 중단/주름 제거)를 표방하면 미승인 신약(Unapproved New Drug) 경고장(Warning Letter) 대상",
+      "safeAlternative": "Helps improve the appearance of fine lines and wrinkles / Promotes youthful-looking skin"
+    },
+    {
+      "id": "fda_whitening",
+      "category": "FDA Drug Claim (멜라닌 억제·피부 표백 오인)",
+      "severity": "critical",
+      "pattern": "\\b(?:whitening|skin\\s+lightening|bleaching|fades?\\s+melasma|removes?\\s+dark\\s+spots?|inhibits?\\s+melanin)\\b",
+      "flags": "gi",
+      "rule": "한국의 \"미백(Whitening)\" 직역은 미국 FDA에서 피부 표백 의약품(Drug) 클레임으로 적발되는 최다 실수 1위",
+      "safeAlternative": "Brightening / Helps even the appearance of skin tone / Promotes radiant-looking skin"
+    },
+    {
+      "id": "fda_acne_disease",
+      "category": "FDA OTC Drug Claim (여드름·피부질환 치료)",
+      "severity": "critical",
+      "pattern": "\\b(?:acne\\s+treatment|treats?\\s+acne|clears?\\s+acne|cures?\\s+acne|eczema|psoriasis|rosacea|dermatitis|atopic)\\b",
+      "flags": "gi",
+      "rule": "여드름·습진·아토피 치료 표현은 FDA OTC Drug Monograph(Drug Facts 라벨+NDC 등록) 없이 일반 화장품에 기재 불가",
+      "safeAlternative": "Formulated for blemish-prone skin / Soothes the look of redness and dryness"
+    },
+    {
+      "id": "fda_heal_repair",
+      "category": "FDA Drug Claim (치유·재생·세포 복구)",
+      "severity": "critical",
+      "pattern": "\\b(?:heals?|cures?|treats?|cell\\s+regeneration|regenerates?\\s+skin|repairs?\\s+damaged\\s+skin|repairs?\\s+dna|stimulates?\\s+collagen|boosts?\\s+collagen\\s+production|anti[\\s-]?inflammatory|reduces?\\s+inflammation)\\b",
+      "flags": "gi",
+      "rule": "세포 재생·콜라겐 생성 촉진·항염·치유는 인체 생리작용 변경(Drug Claim)에 해당하여 FDA 세관 억류·아마존 삭제 사유",
+      "safeAlternative": "Helps nourish and condition dry skin / Supports a healthy-looking skin barrier"
+    },
+    {
+      "id": "fda_spf_sunscreen",
+      "category": "FDA OTC Sunscreen 필수 등록 감지",
+      "severity": "critical",
+      "pattern": "\\b(?:spf\\s*\\d+|pa\\+{1,4}|sunscreen|sunblock|uv\\s+protection|protects?\\s+against\\s+uv)\\b",
+      "flags": "gi",
+      "rule": "미국에서 자외선차단(SPF/UV)은 화장품이 아니라 FDA OTC 의약품(Drug Facts 라벨, 시설 FEI, 제품 NDC 등록 및 미국 승인 UV 필터만 허용)",
+      "safeAlternative": "OTC 정식 등록 진행(Drug Facts 적용) 또는 SPF/UV 문구 완전 제거 후 일반 모이스처라이저로 포지셔닝"
+    },
+    {
+      "id": "fda_approved_ban",
+      "category": "FDA 승인 사칭 금지 (21 CFR)",
+      "severity": "critical",
+      "pattern": "\\b(?:fda\\s+approved|fda\\s+certified|fda\\s+cleared)\\b",
+      "flags": "gi",
+      "rule": "FDA는 일반 화장품을 \"승인(Approve)\"하지 않습니다. 시설 등록·리스팅 완료를 FDA Approved로 표기하면 즉시 불법 표기(Misbranding)",
+      "safeAlternative": "문구 삭제 (필요 시 MoCRA Registered Facility 등 사실 범위 내 내부 증빙만 활용)"
+    },
+    {
+      "id": "fda_antibacterial",
+      "category": "FDA OTC Antiseptic (항균·살균)",
+      "severity": "warning",
+      "pattern": "\\b(?:antibacterial|antimicrobial|kills?\\s+(?:\\d+\\.?\\d*%?\\s+)?bacteria|sanitizes?|disinfects?)\\b",
+      "flags": "gi",
+      "rule": "항균·살균 표방은 FDA OTC Antiseptic Drug 영역으로 분류될 수 있습니다.",
+      "safeAlternative": "Gently cleanses and refreshes skin"
+    },
+    {
+      "id": "fda_hair_growth",
+      "category": "FDA Drug Claim (발모·탈모 방지)",
+      "severity": "critical",
+      "pattern": "\\b(?:hair\\s+growth|regrows?\\s+hair|prevents?\\s+hair\\s+loss|anti[\\s-]?hair\\s+loss|stops?\\s+hair\\s+loss)\\b",
+      "flags": "gi",
+      "rule": "한국 탈모증상완화 기능성 샴푸 표현을 영문 직역하면 미국 FDA에서는 미승인 의약품(Minoxidil 등 외 금지)으로 적발됩니다.",
+      "safeAlternative": "Helps promote fuller-looking, thicker-looking hair / Cleanses and revitalizes scalp"
+    }
+  ],
+  "mandatoryLabelElements": [
+    "Net Contents dual declaration (fl oz / mL or oz / g, 21 CFR 701.13)",
+    "MoCRA US Responsible Person address/phone or electronic contact for adverse events",
+    "Country of Origin (Made in Korea, CBP rule)",
+    "English INCI ingredient list in descending order above 1% (21 CFR 701.3)",
+    "OTC Drug Facts & NDC check for SPF sunscreen, acne, anti-dandruff actives"
+  ]
+}

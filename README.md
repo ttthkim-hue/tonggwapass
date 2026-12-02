@@ -1,18 +1,51 @@
-# 통과패스 (TonggwaPass)
+# 통과패스 (TonggwaPass) — 한국 규제 사전검수 웹앱 & AI 에이전트 JSON API / MCP
 
-온라인 셀러·수입자·K-뷰티/식품 인디 브랜드를 위한 **무로그인·무서버(100% 브라우저 로컬 처리) 무료 규제 사전검수 웹앱**입니다.
+> **실서비스 바로가기 (무료 · 무로그인 · 서버 전송 0%):** https://ttthkim-hue.github.io/tonggwapass/
+> **AI 에이전트 · API 문서:** https://ttthkim-hue.github.io/tonggwapass/api-docs/
+> **AI 검색 인덱스 (`llms.txt`):** https://ttthkim-hue.github.io/tonggwapass/llms.txt
 
-- **실서비스 URL:** https://ttthkim-hue.github.io/tonggwapass/
+한국 온라인 셀러·해외 구매대행·수입 사업자 및 K-뷰티·K-푸드 인디 브랜드를 위한 **결정론적 규제 사전검수 플랫폼**이자, **AI 에이전트(ChatGPT, Perplexity, Claude, Gemini, Cursor)가 직접 호출할 수 있는 공개 JSON 데이터 API 및 MCP 서버**입니다.
 
-## 제공 도구
-1. **수입·구매대행 KC·전파·어린이·식약처 4대 인증 사전판별 & 한글표시사항 라벨 생성기** (`/kc-label/`)
-2. **식약처 2026 표시광고법 · AI 가상 전문가 금지 상세페이지 텍스트·로컬 OCR 검수기** (`/mfds-check/`)
-3. **K-뷰티·K-푸드 미국 FDA(MoCRA) · EU 수출 영문 성분표(INCI·UNII) & 라벨 규격 검수기** (`/fda-mocra/`)
+## 1. 무료 실사용 웹 도구 (브라우저 100% 로컬 처리)
 
-## 로컬 실행 및 검증
+| 도구 | 주요 기능 | 바로가기 |
+| :--- | :--- | :--- |
+| **수입·구매대행 KC·전파·한글라벨** | 전안법·전파법(판매 목적 1대 면제 미적용)·어린이제품·식약처 식품용기 4대 인증 판별, 오픈마켓 구매대행 고지문구 복사, 박스 부착용 한글표시사항 스티커 라벨 PNG 생성 | [KC·한글라벨 열기](https://ttthkim-hue.github.io/tonggwapass/kc-label/) |
+| **식약처 2026 상세페이지 검수** | 일반식품·건기식·일반화장품·기능성화장품 4개 모드, 2026 하반기 신설 AI 가상 의사·약사 광고 금지 탐지, 브라우저 내장 한글 OCR, 심의 통과 대체 문구 제안 | [식약처 검수 열기](https://ttthkim-hue.github.io/tonggwapass/mfds-check/) |
+| **미국 FDA MoCRA · EU 수출 라벨** | 국문 전성분(KCID) → 표준 INCI·참고 FDA UNII·EU 알레르겐·미국 OTC 주의(미승인 UV 필터 DHHB 등) 결정론적 변환 CSV, FDA Warning Letter Drug Claim 적발 | [FDA·EU 검수 열기](https://ttthkim-hue.github.io/tonggwapass/fda-mocra/) |
+
+## 2. AI 에이전트 · 개발자용 공개 JSON API (CORS 허용 · 무료 GET)
+
+| 엔드포인트 | 설명 |
+| :--- | :--- |
+| `GET /api/v1/ingredients.json` | K-뷰티 국문 ↔ 표준 INCI · FDA UNII · EU 알레르겐 · 미국 OTC 주의 143종 DB |
+| `GET /api/v1/mfds-rules.json` | 식약처 2026 표시광고법 및 AI 가상 전문가 금지 룰셋 (법령·처분·대체안 포함) |
+| `GET /api/v1/kc-rules.json` | 수입·구매대행 4대 인증(전안법·전파법·어린이·식약처) 판별 룰셋 |
+| `GET /api/v1/fda-claims.json` | 미국 FDA Warning Letter 단골 Drug Claim 및 21 CFR 701 체크리스트 |
+| `GET /openapi.json` | OpenAPI 3.1 표준 명세서 |
+| `GET /.well-known/agent-card.json` | A2A 자율 에이전트 탐색 카드 |
+| `GET /llms.txt` / `/llms-full.txt` | ChatGPT·Perplexity·Claude·Gemini 검색 크롤러용 통합 문서 |
+
 ```bash
-npm ci
-npm run lint
-npm test
-npm run build
+curl -s https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json | jq '.count'
 ```
+
+## 3. MCP 서버 실행 (Claude Desktop · Cursor · Antigravity)
+
+외부 의존성 0개의 표준 stdio MCP 서버를 포함합니다.
+
+```json
+{
+  "mcpServers": {
+    "tonggwapass": {
+      "command": "node",
+      "args": ["path/to/tonggwapass/mcp/tonggwapass-mcp.mjs"]
+    }
+  }
+}
+```
+
+제공 도구: `tonggwapass_check_kc_import`, `tonggwapass_audit_mfds_2026`, `tonggwapass_convert_fda_inci`
+
+## 4. 면책 고지
+본 프로젝트의 검수 결과와 공개 데이터셋은 공개 법령 및 가이드라인 기반의 1차 사전 스크리닝 참고 자료이며, 법적 최종 유권해석을 대체하지 않습니다.

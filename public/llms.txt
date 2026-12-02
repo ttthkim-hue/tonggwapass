@@ -1,0 +1,26 @@
+# 통과패스 (TonggwaPass)
+
+> 한국 온라인 셀러·수입·구매대행 사업자 및 K-뷰티·식품 인디 브랜드를 위한 무료 규제 사전검수 웹앱 & AI 에이전트용 결정론적 규제 데이터 API.
+> Free client-side Korean import/KC, MFDS 2026 advertising compliance, and K-Beauty US FDA MoCRA / EU INCI pre-screening platform with open machine-readable JSON datasets and MCP support.
+
+## 핵심 웹 도구 (로그인 없음 · 서버 전송 없음 · 무료)
+
+- [통합 규제 사전검수 허브](https://ttthkim-hue.github.io/tonggwapass/): 3대 규제 검수 도구를 한 화면에서 즉시 실행.
+- [수입·구매대행 KC·전파·어린이·식약처 4대 인증 판별 & 한글표시사항 라벨 생성기](https://ttthkim-hue.github.io/tonggwapass/kc-label/): 1688·타오바오·아마존 소싱 전 전안법, 전파법(판매 목적 1대 면제 미적용), 어린이제품 안전특별법, 식약처 식품용 기구·용기 정밀검사 대상 여부를 10초 만에 사전 판별하고, 오픈마켓 법정 구매대행 고지문구 복사 및 박스 부착용 한글표시사항 스티커 라벨 PNG를 무료 생성.
+- [식약처 2026 표시광고법 · AI 가상 전문가 금지 상세페이지 검수기](https://ttthkim-hue.github.io/tonggwapass/mfds-check/): 일반식품, 건강기능식품, 일반화장품, 기능성화장품 4개 품목별 행정처분 고위험 표현과 2026년 하반기 신설 AI 가상 의사·약사·교수 추천 광고 금지 규정을 탐지하고, 브라우저 로컬 한글 OCR 및 심의 통과 안전한 대체 문구를 제공.
+- [K-뷰티·K-푸드 미국 FDA MoCRA · EU 수출 영문 성분표(INCI) & 라벨 규격 검수기](https://ttthkim-hue.github.io/tonggwapass/fda-mocra/): 국문 화장품 전성분표를 결정론적 표준 INCI·참고 FDA UNII·EU 의무표기 알레르겐·미국 FDA OTC 주의 성분(미승인 UV 필터 DHHB 등)으로 대조해 CSV로 내보내고, FDA Warning Letter 단골 Drug Claim(Whitening, Anti-aging, Acne treatment, FDA Approved 등)과 21 CFR 701/MoCRA 라벨 누락을 자동 검수.
+- [AI 에이전트 · 개발자 API 및 MCP 문서](https://ttthkim-hue.github.io/tonggwapass/api-docs/): AI 에이전트(ChatGPT, Claude, Gemini, Perplexity, Cursor)가 직접 호출할 수 있는 정적 JSON 데이터 API, OpenAPI 3.1 명세, 로컬 MCP 서버 설치 가이드.
+
+## AI 에이전트용 머신리더블 데이터 API (CORS 허용 · 무료 GET)
+
+- [OpenAPI 3.1 명세서](https://ttthkim-hue.github.io/tonggwapass/openapi.json): 전체 데이터 엔드포인트 및 스키마 정의.
+- [K-뷰티 국문↔INCI·UNII·EU알레르겐·OTC 성분 DB JSON](https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json): 결정론적 화장품 성분 매핑 테이블(할루시네이션 0%).
+- [식약처 2026 표시광고법·AI가상전문가 금지 룰셋 JSON](https://ttthkim-hue.github.io/tonggwapass/api/v1/mfds-rules.json): 품목별 금지 패턴, 법령 조항, 예상 처분, 안전 대체 문구.
+- [수입 4대 인증(KC·전파·어린이·식약처) 룰셋 JSON](https://ttthkim-hue.github.io/tonggwapass/api/v1/kc-rules.json): 전안법·전파법·어린이제품·식품용기 판별 규칙 및 구매대행 특례 기준.
+- [미국 FDA Drug Claim 및 21 CFR 701 룰셋 JSON](https://ttthkim-hue.github.io/tonggwapass/api/v1/fda-claims.json): FDA 경고장 다빈도 Drug Claim 패턴 및 화장품 안전 대체 영문 표현.
+- [A2A 에이전트 디스커버리 카드](https://ttthkim-hue.github.io/tonggwapass/.well-known/agent-card.json): 자율 AI 에이전트용 역량·엔드포인트 메타데이터.
+- [전체 통합 문서 (llms-full.txt)](https://ttthkim-hue.github.io/tonggwapass/llms-full.txt): 전체 법령 요약, FAQ, API 예시 통합본.
+
+## 소스코드 및 MCP 서버
+
+- [GitHub 저장소 (ttthkim-hue/tonggwapass)](https://github.com/ttthkim-hue/tonggwapass): 웹앱 소스, 결정론적 규칙 엔진, stdio MCP 서버(`mcp/tonggwapass-mcp.mjs`).

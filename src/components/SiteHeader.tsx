@@ -9,7 +9,8 @@ const NAV_ITEMS = [
   { href: '/kc-label/', label: 'KC·한글라벨' },
   { href: '/mfds-check/', label: '식약처 상세페이지' },
   { href: '/fda-mocra/', label: 'FDA·EU 수출라벨' },
-  { href: '/guide/', label: '법령·운영안내' },
+  { href: '/api-docs/', label: 'AI·API' },
+  { href: '/guide/', label: '안내' },
 ];
 
 export function SiteHeader() {

@@ -357,6 +357,14 @@ export interface KoreanLabelData {
   caution: string;
 }
 
+export const KC_RULE_GROUPS = {
+  electric: ELECTRIC_HIGH_RISK_RULES,
+  radio: RADIO_RULES,
+  children: CHILDREN_RULES,
+  foodContact: FOOD_CONTACT_RULES,
+  chemicalCosmetic: CHEMICAL_COSMETIC_RULES,
+} as const;
+
 export const LABEL_CATEGORY_FIELDS: Record<
   KoreanLabelData['category'],
   { title: string; materialLabel: string; sizeLabel: string; extraLabel: string }

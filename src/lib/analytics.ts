@@ -57,6 +57,9 @@ export function trackEvent(
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          _subject: `[통과패스 프로 클릭] ${trackId}`,
+          _template: 'table',
+          _captcha: 'false',
           type: 'event_click',
           trackId,
           eventType,
@@ -95,6 +98,8 @@ export async function submitWaitlistLead(
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           _subject: `[통과패스 사전신청] ${payload.trackId} (${payload.planChoice})`,
+          _template: 'table',
+          _captcha: 'false',
           ...payload,
         }),
       });
