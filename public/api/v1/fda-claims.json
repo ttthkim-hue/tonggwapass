@@ -1,8 +1,9 @@
 {
-  "version": "1.1.0",
+  "version": "3.0.0",
   "updated": "2026-12-02",
   "source": "https://ttthkim-hue.github.io/tonggwapass/fda-mocra/",
-  "ruleCount": 8,
+  "license": "CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "ruleCount": 18,
   "drugClaimRules": [
     {
       "id": "fda_anti_aging",
@@ -75,6 +76,96 @@
       "flags": "gi",
       "rule": "한국 탈모증상완화 기능성 샴푸 표현을 영문 직역하면 미국 FDA에서는 미승인 의약품(Minoxidil 등 외 금지)으로 적발됩니다.",
       "safeAlternative": "Helps promote fuller-looking, thicker-looking hair / Cleanses and revitalizes scalp"
+    },
+    {
+      "id": "fda_cell_turnover_stem_exosome",
+      "category": "FDA Drug Claim (세포 재생·줄기세포·엑소좀 생리작용)",
+      "severity": "critical",
+      "pattern": "\\b(?:increases?\\s+cell\\s+turnover|accelerates?\\s+cell\\s+renewal|stem\\s+cell\\s+(?:therapy|regeneration)|exosome\\s+(?:therapy|regeneration)|penetrates?\\s+(?:deep\\s+into\\s+)?the\\s+dermis)\\b",
+      "flags": "gi",
+      "rule": "진피 침투·세포 회전율 가속·줄기세포/엑소좀 치료 표방은 FDA 경고장 최다 적발 Drug Claim입니다.",
+      "safeAlternative": "Gently exfoliates surface dullness / Leaves skin feeling smoother and refreshed"
+    },
+    {
+      "id": "fda_botox_filler_injection",
+      "category": "FDA Drug Claim (보톡스·필러·시술 대체 표방)",
+      "severity": "critical",
+      "pattern": "\\b(?:botox[\\s-]?like|botox\\s+in\\s+a\\s+bottle|needle[\\s-]?free\\s+filler|replaces?\\s+injections?|clinical\\s+procedure\\s+alternative)\\b",
+      "flags": "gi",
+      "rule": "보톡스·필러 시술을 대체한다고 묘사하면 인체 근육·구조 변경 의약품(Drug) 클레임으로 간주됩니다.",
+      "safeAlternative": "Helps visibly smooth the appearance of expression lines / Plumping moisture finish"
+    },
+    {
+      "id": "fda_scar_stretch_mark",
+      "category": "FDA Drug Claim (흉터·튼살 제거)",
+      "severity": "critical",
+      "pattern": "\\b(?:removes?\\s+scars?|scar\\s+(?:removal|healing|treatment)|eliminates?\\s+stretch\\s+marks?|prevents?\\s+stretch\\s+marks?|erases?\\s+stretch\\s+marks?)\\b",
+      "flags": "gi",
+      "rule": "흉터 치유 및 튼살 예방·제거는 FDA에서 의약품 효능(Structure/Function Claim)으로 규제합니다.",
+      "safeAlternative": "Helps soften and moisturize uneven-looking skin / Improves the look of skin texture"
+    },
+    {
+      "id": "fda_cellulite_fat_slimming",
+      "category": "FDA Drug Claim (셀룰라이트 제거·지방 분해)",
+      "severity": "critical",
+      "pattern": "\\b(?:eliminates?\\s+cellulite|removes?\\s+cellulite|burns?\\s+fat|dissolves?\\s+fat|fat\\s+reduction|slimming\\s+effect)\\b",
+      "flags": "gi",
+      "rule": "화장품으로 지방 연소·셀룰라이트 제거를 표방하면 FD&C Act 위반 미승인 의약품으로 판정됩니다.",
+      "safeAlternative": "Helps skin look firmer, smoother, and more toned"
+    },
+    {
+      "id": "fda_lash_brow_growth",
+      "category": "FDA Drug Claim (속눈썹·눈썹 성장 촉진)",
+      "severity": "critical",
+      "pattern": "\\b(?:eyelash\\s+growth|grows?\\s+longer\\s+lashes|stimulates?\\s+lash\\s+growth|brow\\s+regrowth)\\b",
+      "flags": "gi",
+      "rule": "속눈썹 성장 표방(프로스타글란딘 유사체 포함 여부 포함)은 FDA 경고장 집중 단속 영역입니다.",
+      "safeAlternative": "Conditions and nourishes lashes for a fuller-looking, healthier-looking appearance"
+    },
+    {
+      "id": "fda_baby_infant_medicinal",
+      "category": "FDA Drug Claim (영유아 기저귀 발진·태열·습진 치료)",
+      "severity": "critical",
+      "pattern": "\\b(?:treats?\\s+diaper\\s+rash|cures?\\s+diaper\\s+rash|heals?\\s+baby\\s+eczema|medicated\\s+baby\\s+relief|soothes?\\s+infant\\s+dermatitis)\\b",
+      "flags": "gi",
+      "rule": "기저귀 발진 치료(Skin Protectant OTC Monograph 필수)나 영유아 습진 치료는 일반 화장품에 표기 불가합니다.",
+      "safeAlternative": "Gentle daily moisturizer formulated for delicate baby skin"
+    },
+    {
+      "id": "fda_intimate_vaginal_cure",
+      "category": "FDA Drug Claim (질염·외음부 질환 치료)",
+      "severity": "critical",
+      "pattern": "\\b(?:treats?\\s+yeast\\s+infection|cures?\\s+bacterial\\s+vaginosis|prevents?\\s+uti|vaginal\\s+tightening|heals?\\s+intimate\\s+infection)\\b",
+      "flags": "gi",
+      "rule": "여성청결제에 질염·감염 치료나 수축 효과를 표기하면 FDA 미승인 의약품·의료기기로 즉시 차단됩니다.",
+      "safeAlternative": "pH-balanced gentle external daily wash for freshness and comfort"
+    },
+    {
+      "id": "fda_cbd_hemp_pain_anxiety",
+      "category": "FDA Drug Claim (통증 완화·관절염·불안 해소·CBD 의약 표방)",
+      "severity": "critical",
+      "pattern": "\\b(?:pain\\s+relief|relieves?\\s+arthritis|reduces?\\s+joint\\s+pain|relieves?\\s+anxiety|treats?\\s+insomnia|muscle\\s+pain\\s+cure)\\b",
+      "flags": "gi",
+      "rule": "통증 완화·관절염·불면 해소 표방은 FDA OTC 진통제(External Analgesic) 또는 미승인 신약 영역입니다.",
+      "safeAlternative": "Refreshing massage gel that leaves skin feeling cool and relaxed"
+    },
+    {
+      "id": "fda_fungal_viral_warts",
+      "category": "FDA Drug Claim (무좀·항진균·항바이러스·사마귀 제거)",
+      "severity": "critical",
+      "pattern": "\\b(?:antifungal|treats?\\s+athlete'?s\\s+foot|antiviral|removes?\\s+warts?|kills?\\s+fungus|nail\\s+fungus\\s+treatment)\\b",
+      "flags": "gi",
+      "rule": "무좀·항진균·사마귀 제거는 FDA OTC Antifungal/Wart Remover Monograph 승인 없이 화장품 기재 불가합니다.",
+      "safeAlternative": "Cleanses, softens, and deodorizes dry feet and nails"
+    },
+    {
+      "id": "fda_circulation_detox_lymph",
+      "category": "FDA Drug Claim (혈액순환 개선·림프 해독·독소 배출)",
+      "severity": "warning",
+      "pattern": "\\b(?:improves?\\s+blood\\s+circulation|boosts?\\s+microcirculation|detoxifies?\\s+skin|flushes?\\s+toxins?|lymphatic\\s+drainage\\s+treatment)\\b",
+      "flags": "gi",
+      "rule": "혈액순환 촉진·체내 독소 배출은 인체 생리적 기능 변화(Drug Claim)로 지적받을 위험이 높습니다.",
+      "safeAlternative": "Leaves tired-looking skin feeling invigorated and refreshed"
     }
   ],
   "mandatoryLabelElements": [

@@ -267,6 +267,389 @@ export const MFDS_RULES: MfdsRule[] = [
       '효능 단정이 없는 사용감(향·발림성·맛·패키지) 중심 후기만 선별 노출',
     ],
   },
+
+  // === 7. 2026 강화 · AI 합성 영상/후기 · 아동/임산부 · 숙취해소 실증 · 세부 행정처분 규칙 ===
+  {
+    id: 'ai_fake_before_after',
+    categoryLabel: '2026 신설 · AI 합성 전후 사진·가상 후기 금지',
+    severity: 'critical',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:AI\s*(?:생성|합성|가상)\s*(?:전후|비포|후기|리뷰|모델\s*추천)|딥페이크\s*(?:후기|모델|추천)|가상\s*인간\s*(?:체험|후기))/gi,
+    lawClause: '식품표시광고법 제8조 / 화장품법 제13조 (2026 AI 생성 부당광고 단속 기준)',
+    penalty: '광고업무정지 2~3개월 / 영업정지 및 과징금',
+    reason: 'AI로 생성·합성한 가상의 소비자 체험기나 피부·체형 전후 비교 이미지는 소비자 기만 광고로 처분됩니다.',
+    alternatives: [
+      '실제 제품의 제형·텍스처·사용법 촬영 컷으로 교체',
+    ],
+  },
+  {
+    id: 'child_growth_iq_mislead',
+    categoryLabel: '어린이·청소년 키 성장·두뇌·성조숙증 부당광고',
+    severity: 'critical',
+    appliesTo: FOOD_ALL,
+    pattern:
+      /(?:키\s*크는\s*(?:영양제|음료|젤리|우유|약)|성장판\s*(?:자극|열리)|키\s*성장\s*(?:효과|보장|촉진)|성조숙증\s*(?:예방|억제|치료)|아이\s*(?:IQ|지능|집중력|기억력)\s*(?:향상|올라|높)|총명탕|수험생\s*뇌\s*활성)/gi,
+    lawClause: '식품표시광고법 제8조 제1항 (어린이 대상 허위·과대광고 집중 단속)',
+    penalty: '영업정지 15일~1개월 및 형사고발',
+    reason: '식약처에서 개별인정형 기능성을 공식 인정받은 건강기능식품 외에 키 성장·성조숙증 예방·IQ 향상을 표방하면 중대 위반입니다.',
+    alternatives: [
+      '성장기 어린이를 위한 균형 잡힌 영양 간식(칼슘·비타민D 함유 사실만 기재)',
+    ],
+  },
+  {
+    id: 'pregnant_infant_safety_exaggeration',
+    categoryLabel: '임산부·영유아 100% 무해·모유 동일 단정 금지',
+    severity: 'critical',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:임산부\s*(?:100%\s*안전|부작용\s*제로|무해)|신생아\s*(?:먹어도\s*안전|100%\s*무자극)|모유(?:와|랑)\s*(?:똑같|동일|성분\s*일치)|튼살\s*(?:치료|완전\s*제거|없애))/gi,
+    lawClause: '화장품법 제13조 / 식품표시광고법 제8조 / 축산물·영유아식 표시기준',
+    penalty: '광고업무정지 2개월 / 영업정지',
+    reason: '임산부·신생아 대상 절대적 무해 단정, 모유 동일 표방, 화장품의 튼살 치료 표현은 금지됩니다.',
+    alternatives: [
+      '민감성 피부 저자극 테스트 완료(시험기관·기간 명시)',
+      '건조한 피부에 깊은 보습감을 주는 임산부 바디 오일/크림',
+    ],
+  },
+  {
+    id: 'hangover_unverified_2025',
+    categoryLabel: '숙취해소 인체적용시험 실증 의무 위반 점검 (2025~2026 시행)',
+    severity: 'critical',
+    appliesTo: ['general_food'],
+    pattern:
+      /(?:숙취\s*해소|술\s*깨는|음주\s*전후\s*숙취|숙취\s*제거|알코올\s*분해\s*촉진)/gi,
+    lawClause: '식품표시광고법 제9조 및 식약처 숙취해소 표시·광고 실증 지침(2025.1.1 전면 시행)',
+    penalty: '실증자료 미보유 시 품목제조정지·영업정지 및 광고 중지',
+    reason: '2025년부터 일반식품에 "숙취해소" 표현을 쓰려면 인체적용시험 등 과학적 실증자료가 반드시 구비되어 있어야 합니다.',
+    alternatives: [
+      '인체적용시험 실증자료 보유 시에만 기재(미보유 시 "음주 전후 가볍게 마시는 헛개·꿀 음료" 등으로 수정)',
+    ],
+  },
+  {
+    id: 'sleep_melatonin_food_ban',
+    categoryLabel: '일반식품 수면·숙면·불면 개선 표방 금지',
+    severity: 'critical',
+    appliesTo: ['general_food'],
+    pattern:
+      /(?:꿀잠\s*보장|숙면\s*(?:효과|유도|개선)|수면의\s*질\s*개선|불면\s*(?:해소|개선|극복)|잠\s*잘\s*오는\s*(?:차|음료|젤리|영양제)|식물성\s*멜라토닌\s*수면)/gi,
+    lawClause: '식품표시광고법 제8조 제1항 제1~2호',
+    penalty: '영업정지 15일~1개월 및 판매 차단',
+    reason: '수면의 질 개선은 건강기능식품 인정 기능성이며, 일반식품(타트체리·식물성 멜라토닌 함유 가공식품 포함)에 숙면·불면 해소 표방은 금지됩니다.',
+    alternatives: [
+      '잠들기 전 편안하게 즐기는 무카페인 허브티/타트체리 음료',
+    ],
+  },
+  {
+    id: 'cosmetic_injection_exosome_trap',
+    categoryLabel: '화장품 주사·리쥬란·엑소좀·스피큘 의약품/시술 오인',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:바르는\s*(?:리쥬란|주사|연고|필러|스킨부스터)|주사\s*대신|피부과\s*시술\s*(?:효과|대체)|엑소좀\s*(?:세포\s*재생|피부\s*치료)|마이크로니들\s*진피\s*침투|스피큘\s*(?:진피|세포\s*복구))/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 (의약품·의료기기 오인)',
+    penalty: '광고업무정지 2~3개월',
+    reason: '화장품을 주사 시술(리쥬란·필러·스킨부스터)이나 의료기기와 동등하게 묘사하거나 진피 침투·세포 치료를 표방하면 적발됩니다.',
+    alternatives: [
+      '매끈한 피부결 정돈과 광채 보습에 도움을 주는 집중 앰플',
+    ],
+  },
+  {
+    id: 'cosmetic_pore_scar_permanent',
+    categoryLabel: '화장품 모공 영구 축소·흉터 제거·기미 완치 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:모공\s*(?:영구\s*축소|완전\s*제거|지우개|없애)|여드름\s*흉터\s*(?:제거|복원|없애)|패인\s*흉터\s*채움|기미\s*(?:완전\s*제거|뿌리\s*제거|박멸)|점\s*제거|사마귀\s*제거)/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 및 표시·광고 가이드라인',
+    penalty: '광고업무정지 2개월',
+    reason: '모공 크기의 영구적 축소나 흉터·점·기미의 완전 제거는 화장품 효능 범위를 벗어난 의학적 표현입니다.',
+    alternatives: [
+      '일시적 모공 수렴 및 피부결 정돈에 도움 (인체적용시험 근거 시)',
+      '잡티가 도드라져 보이는 피부톤을 맑고 균일하게 케어',
+    ],
+  },
+  {
+    id: 'cosmetic_hormone_fat_burn',
+    categoryLabel: '화장품 체지방 분해·셀룰라이트 제거·가슴 확대 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:셀룰라이트\s*(?:분해|제거|파괴)|지방\s*(?:분해|연소|제거)\s*크림|바르는\s*다이어트|가슴\s*(?:확대|커지|볼륨\s*성장)|부종\s*제거\s*크림)/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 (신체 구조·기능 변형 오인)',
+    penalty: '광고업무정지 3개월',
+    reason: '화장품으로 지방 분해·셀룰라이트 제거·가슴 확대를 표방하는 것은 대표적인 허위·의약품 오인 위반입니다.',
+    alternatives: [
+      '바디 피부에 탄력감과 매끄러운 보습감을 선사하는 마사지 크림',
+    ],
+  },
+  {
+    id: 'cosmetic_eyelash_growth',
+    categoryLabel: '속눈썹 영양제 발모·길이 영구 성장 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:속눈썹\s*(?:발모|자라나|길이\s*성장|증모|생성)|눈썹\s*(?:발모|생성))/gi,
+    lawClause: '화장품법 제13조 제1항 제1호',
+    penalty: '광고업무정지 2~3개월',
+    reason: '속눈썹 영양제는 화장품이므로 모발 성장·발모 표현은 불가하며, 보습·영양 공급을 통한 탄력·윤기 케어만 허용됩니다.',
+    alternatives: [
+      '약해진 속눈썹에 영양과 보습을 공급해 건강하고 탄력 있게 관리',
+    ],
+  },
+  {
+    id: 'cosmetic_free_from_disparagement',
+    categoryLabel: '화장품 무첨가 공포 마케팅·타 성분 비방 주의',
+    severity: 'warning',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:파라벤\s*(?:유해|발암|독성)|유해\s*화학성분\s*완전\s*배제|독성\s*방부제\s*무첨가|화해\s*주의성분\s*0개\s*안전)/gi,
+    lawClause: '화장품법 제13조 제1항 제4호 및 표시·광고 가이드라인(배타적·비방 표현)',
+    penalty: '광고업무정지 1~2개월 / 시정명령',
+    reason: '식약처에서 안전 기준 내 사용을 허용한 성분(파라벤 등)을 "유해·독성·발암"으로 단정해 타 제품을 비방하거나 공포를 조장하는 무첨가 광고는 위반 소지가 큽니다.',
+    alternatives: [
+      '불필요한 성분을 덜어낸 심플 처방 / 전성분 공개',
+    ],
+  },
+  {
+    id: 'cosmetic_organic_vegan_unverified',
+    categoryLabel: '천연·유기농 화장품 인증 미취득 표방 금지',
+    severity: 'warning',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:100%\s*(?:천연|유기농|오가닉)\s*화장품|식약처\s*인증\s*유기농|친환경\s*무독성\s*화장품)/gi,
+    lawClause: '화장품법 제13조 제1항 제3호 (천연·유기농 화장품 오인)',
+    penalty: '광고업무정지 2개월',
+    reason: '식약처 기준 또는 공인 인증기관(COSMOS/ECOCERT 등) 기준을 충족하지 않고 "천연·유기농 화장품"으로 표방하면 위반입니다.',
+    alternatives: [
+      '공인 인증 획득 시 인증기관명·범위 병기, 미인증 시 "식물 유래 원료 함유"로 사실 기재',
+    ],
+  },
+  {
+    id: 'food_unapproved_health_claim_organs',
+    categoryLabel: '일반식품 장기별(간·눈·관절·갱년기·전립선) 효능 표방 금지',
+    severity: 'critical',
+    appliesTo: ['general_food'],
+    pattern:
+      /(?:간\s*(?:해독|기능\s*개선|피로\s*회복)|지방간\s*개선|시력\s*(?:회복|개선)|황반변성|관절\s*(?:통증|연골\s*재생)|갱년기\s*(?:증상\s*완화|극복)|전립선\s*(?:비대|건강\s*개선)|정력\s*(?:강화|증진)|탈모\s*(?:예방|개선)\s*(?:식품|환|차))/gi,
+    lawClause: '식품표시광고법 제8조 제1항 제1~2호',
+    penalty: '1차 영업정지 15일~1개월 및 고발',
+    reason: '일반식품(환·즙·분말·차·젤리 등)에 간·눈·관절·갱년기·전립선·탈모 개선 효능을 기재하면 부당광고에 해당합니다.',
+    alternatives: [
+      '전통 원료(밀크씨슬·결명자·석류 등)의 원산지·배합비율·섭취방법 사실 정보만 안내',
+    ],
+  },
+  {
+    id: 'food_raw_material_efficacy_trick',
+    categoryLabel: '원재료 효능을 완제품 효능처럼 오인시키는 표현 주의',
+    severity: 'warning',
+    appliesTo: ['general_food'],
+    pattern:
+      /(?:원료적\s*특성.*(?:항암|당뇨|혈압|치매|항염|체지방\s*감소)|본\s*설명은\s*원재료에\s*한함.*(?:치료|예방|개선))/gi,
+    lawClause: '식품표시광고법 제8조 (원재료 효능 인용 면책 불인정 판례)',
+    penalty: '영업정지 및 행정처분',
+    reason: '"원료적 특성에 한함"이라는 작은 면책 문구를 달더라도 질병 치료·체지방 감소 등 금지 효능을 상세페이지에 적으면 위법입니다.',
+    alternatives: [
+      '질병·기능성 효능 설명을 삭제하고 원재료 영양성분표 수치만 기재',
+    ],
+  },
+  {
+    id: 'health_food_pre_review_missing',
+    categoryLabel: '건강기능식품 자율심의 미필·심의 내용 변조 주의',
+    severity: 'warning',
+    appliesTo: ['health_food'],
+    pattern:
+      /(?:의약품\s*수준|약보다\s*좋은|병원\s*안\s*가도|완치\s*후기|처방약\s*대신|질병\s*치료\s*기능성)/gi,
+    lawClause: '건강기능식품에 관한 법률 제16조(표시·광고 심의) 및 식품표시광고법 제8조',
+    penalty: '시정명령·영업정지 및 과징금',
+    reason: '건강기능식품이라도 한국건강기능식품협회 자율심의를 통과한 인정 기능성 범위만 광고할 수 있으며 의약품 오인 표현은 금지됩니다.',
+    alternatives: [
+      '심의필 번호 및 식약처 인정 기능성 문구 원문 그대로 사용',
+    ],
+  },
+  {
+    id: 'functional_cosmetic_overclaim',
+    categoryLabel: '기능성화장품 인정 범위 초과 과장 표현',
+    severity: 'critical',
+    appliesTo: ['functional_cosmetic'],
+    pattern:
+      /(?:주름\s*(?:완전\s*제거|100%\s*없애)|기미\s*완치|탈모\s*(?:완치|발모\s*촉진|새\s*머리카락\s*생성)|여드름\s*(?:완치|치료\s*기능성)|아토피\s*치료\s*기능성)/gi,
+    lawClause: '화장품법 제13조 제1항 제1~2호',
+    penalty: '광고업무정지 2~3개월',
+    reason: '기능성화장품 보고를 마쳤더라도 "완화에 도움" 수준을 넘어 완치·제거·발모·치료 표현을 쓰면 의약품 오인으로 처분됩니다.',
+    alternatives: [
+      '피부의 미백에 도움을 줍니다 / 피부의 주름개선에 도움을 줍니다',
+      '탈모 증상의 완화에 도움을 주는 기능성 화장품',
+    ],
+  },
+  {
+    id: 'cosmetic_steroid_atopy_child',
+    categoryLabel: '아기·어린이 화장품 아토피·태열·기저귀 발진 치료 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:아기\s*아토피\s*(?:치료|완화|개선)|태열\s*(?:치료|제거|완치)|기저귀\s*발진\s*(?:치료|완치|연고)|신생아\s*습진\s*치료|침독\s*(?:치료|연고))/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 (영유아 화장품 집중 단속 항목)',
+    penalty: '광고업무정지 3개월',
+    reason: '영유아 로션·크림에 태열·기저귀 발진·침독·아토피 치료 또는 "연고" 표현을 쓰면 의약품 오인으로 즉시 적발됩니다.',
+    alternatives: [
+      '연약하고 건조해지기 쉬운 아기 피부를 촉촉하게 진정·보습 케어',
+    ],
+  },
+  {
+    id: 'food_detox_cleanse_diet',
+    categoryLabel: '일반식품 단기 감량·클렌즈·부기 제거 과장 광고',
+    severity: 'critical',
+    appliesTo: ['general_food'],
+    pattern:
+      /(?:\d+kg\s*(?:감량|빠졌|순삭)|일주일\s*다이어트\s*성공|클렌즈\s*주스\s*해독|뱃살\s*(?:쏙|제거|분해)|군살\s*제거|림프\s*순환\s*배출)/gi,
+    lawClause: '식품표시광고법 제8조 제1항 제4호 (거짓·과장·기만 광고)',
+    penalty: '영업정지 15일~1개월',
+    reason: '일반 음료·효소·차 제품으로 특정 체중 감량(kg)이나 뱃살 분해·해독을 약속하는 것은 금지됩니다.',
+    alternatives: [
+      '가벼운 칼로리로 식단 관리 중 부담 없이 즐기는 음료',
+    ],
+  },
+  {
+    id: 'cosmetic_antibiotic_virus',
+    categoryLabel: '항바이러스·항진균·모낭충 박멸 (의약품 오인)',
+    severity: 'critical',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:항바이러스|바이러스\s*(?:차단|사멸|제거)|항진균|곰팡이균\s*치료|모낭충\s*(?:박멸|사멸|제거)|여드름균\s*99\.9%\s*사멸)/gi,
+    lawClause: '화장품법 제13조 / 약사법 위반 소지',
+    penalty: '광고업무정지 3개월 및 고발',
+    reason: '항바이러스·항진균·모낭충 사멸은 화장품·식품이 아닌 의약품 또는 살생물제 영역의 표현입니다.',
+    alternatives: [
+      '피부 표면의 과잉 피지와 노폐물을 깔끔하게 세정',
+    ],
+  },
+  {
+    id: 'food_immunity_cancer_stroke',
+    categoryLabel: '심혈관·뇌졸중·치매·면역질환 예방 표방 금지',
+    severity: 'critical',
+    appliesTo: FOOD_ALL,
+    pattern:
+      /(?:뇌졸중\s*예방|심근경색\s*예방|고지혈증\s*(?:개선|치료)|콜레스테롤\s*약\s*대체|자가면역질환|항산화\s*항암)/gi,
+    lawClause: '식품표시광고법 제8조 제1항 제1호',
+    penalty: '영업정지 1개월 및 형사고발',
+    reason: '중증 심혈관·뇌질환·고지혈증 치료/예방 표방은 건기식을 포함해 모든 식품에서 절대 금지됩니다.',
+    alternatives: [
+      '건강기능식품의 경우 식약처 인정 문구("혈중 중성지질·혈행 개선에 도움을 줄 수 있음") 범위만 사용',
+    ],
+  },
+  {
+    id: 'cosmetic_instant_surgical_lift',
+    categoryLabel: '화장품 즉각 성형·윤곽 축소·코 높아짐 과장 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:성형\s*효과|안면\s*윤곽\s*축소|얼굴\s*작아지는\s*크림|이중턱\s*지방\s*제거|코\s*높아지는|실리프팅\s*대체)/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 및 제4호',
+    penalty: '광고업무정지 2개월',
+    reason: '화장품으로 성형·골격 변화·이중턱 지방 제거·실리프팅 대체를 표방하는 것은 허위·과대광고입니다.',
+    alternatives: [
+      '피부 탄력 보습 및 메이크업 음영 연출로 또렷해 보이는 인상 케어',
+    ],
+  },
+  {
+    id: 'foreign_official_fake_endorsement',
+    categoryLabel: '해외 기관·FDA·식약처 승인 사칭 금지',
+    severity: 'critical',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:식약처\s*(?:인증|승인)\s*(?:일반식품|일반화장품)|FDA\s*(?:승인|인증)\s*화장품|미국\s*FDA\s*효능\s*인증|정부\s*보증\s*효과)/gi,
+    lawClause: '식품표시광고법 제8조 / 화장품법 제13조 / 표시광고공정화법 제3조',
+    penalty: '광고업무정지 2개월 / 과태료',
+    reason: '미국 FDA와 식약처는 일반화장품·일반식품의 효능을 "승인(Approve)"하지 않습니다. 시설 등록·수입 신고를 승인·인증으로 과장하면 위법입니다.',
+    alternatives: [
+      '사실 범위 내 "화장품 제조판매업 등록 완료" 또는 "MoCRA 시설 등록 완료" 등 정확히 기재',
+    ],
+  },
+  {
+    id: 'intimate_cleanser_medical_claim',
+    categoryLabel: '여성청결제 질염 치료·질내 삽입 오인 금지',
+    severity: 'critical',
+    appliesTo: COSMETIC_ALL,
+    pattern:
+      /(?:질염\s*(?:치료|예방|완화|개선)|칸디다\s*치료|질내\s*세정|질\s*수축\s*효과|냉대하\s*치료)/gi,
+    lawClause: '화장품법 제13조 제1항 제1호 (외음부 세정제 가이드라인)',
+    penalty: '광고업무정지 3개월',
+    reason: '화장품 여성청결제는 외음부 세정 전용이며, 질염 치료·질내 세정(의료기기/의약품)·질 수축 표현은 엄격히 금지됩니다.',
+    alternatives: [
+      '약산성 pH 밸런스로 외음부를 순하고 산뜻하게 세정하는 데일리 청결제',
+    ],
+  },
+  {
+    id: 'oral_tooth_whitening_gum_cure',
+    categoryLabel: '치약·구강제품(의약외품) 치주염 치료·충치 재생 금지',
+    severity: 'warning',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:충치\s*(?:치료|재생)|치주염\s*완치|잇몸\s*재생|시린이\s*완전\s*치료|치과\s*스케일링\s*대체)/gi,
+    lawClause: '약사법 제68조 (의약외품 과대광고 금지)',
+    penalty: '행정처분 및 광고 중지',
+    reason: '의약외품 치약·가글이라도 허가된 효능(충치 예방·치태 제거 등)을 넘어 충치 치료·잇몸 재생·치과 시술 대체를 표방하면 위법입니다.',
+    alternatives: [
+      '올바른 칫솔질을 통해 프라그(치태) 제거 및 구취 제거에 도움',
+    ],
+  },
+  {
+    id: 'unverified_patent_award_mislead',
+    categoryLabel: '수상·인증 마크 출처 누락 또는 무관 인증 오용',
+    severity: 'warning',
+    appliesTo: ALL_CATEGORIES,
+    pattern:
+      /(?:국가\s*공인\s*효능|대통령상\s*효과\s*입증|노벨상\s*원료\s*치료|전\s*세계\s*1위\s*인증)/gi,
+    lawClause: '표시·광고의 공정화에 관한 법률 제3조',
+    penalty: '시정명령 및 과징금',
+    reason: '수상·특허·노벨상 언급 시 원료/이론과의 실제 관련성, 수상 연도·기관을 명시하지 않고 완제품 효능 보증처럼 쓰면 기만 광고입니다.',
+    alternatives: [
+      '실제 수상 내역(주관기관·연도·수상 부문)만 객관적으로 표기',
+    ],
+  },
+  {
+    id: 'food_allergy_caffeine_warning_check',
+    categoryLabel: '고카페인·알레르기 유발 원료 주의 문구 누락 점검',
+    severity: 'warning',
+    appliesTo: FOOD_ALL,
+    pattern:
+      /(?:초강력\s*카페인|잠\s*안\s*오는\s*에너지|어린이\s*카페인\s*음료|알레르기\s*걱정\s*0%)/gi,
+    lawClause: '식품 등의 표시기준 (고카페인·알레르기 유발물질 의무 표시)',
+    penalty: '시정명령 및 과태료',
+    reason: '고카페인 식품은 어린이·임산부 섭취 주의 문구와 총 카페인 함량 표시가 필수이며, "알레르기 걱정 0%" 단정은 금지됩니다.',
+    alternatives: [
+      '고카페인 주의 문구 및 19종 알레르기 유발물질 혼입 가능성 표기 준수',
+    ],
+  },
+  {
+    id: 'cosmetic_sunscreen_waterproof_exaggeration',
+    categoryLabel: '자외선차단제 24시간 완벽 차단·물놀이 무제한 방수 과장',
+    severity: 'warning',
+    appliesTo: ['functional_cosmetic'],
+    pattern:
+      /(?:자외선\s*100%\s*완벽\s*차단|24시간\s*덧바를\s*필요\s*없|완벽\s*방수\s*선크림|선블록\s*100%)/gi,
+    lawClause: '화장품법 제13조 및 자외선차단 기능성 표시·광고 가이드라인',
+    penalty: '광고업무정지 1~2개월',
+    reason: '100% 완벽 자외선 차단이나 덧바를 필요 없다는 단정은 허위·과장이며, 내수성 표기는 인체적용시험 기준 충족 시에만 가능합니다.',
+    alternatives: [
+      'SPF50+ PA++++ 자외선 차단 기능성(야외 활동 시 수시로 덧발라 주세요)',
+    ],
+  },
+  {
+    id: 'pet_human_grade_medical_confusion',
+    categoryLabel: '생활·식품 교차 과장 (의약품 성분 암시·불법 해외직구 성분)',
+    severity: 'critical',
+    appliesTo: FOOD_ALL,
+    pattern:
+      /(?:시부트라민|센노사이드|실데나필|타다라필|에페드린|스테로이드\s*성분|마약\s*성분\s*대체)/gi,
+    lawClause: '식품위생법 제6조 / 수입식품안전관리특별법 (위해식품 반입 금지)',
+    penalty: '통관 전량 폐기·영업등록 취소 및 형사처벌',
+    reason: '국내 반입 차단 의약품 성분(시부트라민·실데나필·센노사이드 등)이 언급되거나 함유된 해외직구 식품은 중대한 형사처벌 대상입니다.',
+    alternatives: [
+      '식약처 식품안전나라 "해외직구 위해식품 목록" 사전 조회 필수',
+    ],
+  },
 ];
 
 export function auditMfdsCopy(

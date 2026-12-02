@@ -18,10 +18,10 @@
 
 | 엔드포인트 | 설명 |
 | :--- | :--- |
-| `GET /api/v1/ingredients.json` | K-뷰티 국문 ↔ 표준 INCI · FDA UNII · EU 알레르겐 · 미국 OTC 주의 143종 DB |
-| `GET /api/v1/mfds-rules.json` | 식약처 2026 표시광고법 및 AI 가상 전문가 금지 룰셋 (법령·처분·대체안 포함) |
-| `GET /api/v1/kc-rules.json` | 수입·구매대행 4대 인증(전안법·전파법·어린이·식약처) 판별 룰셋 |
-| `GET /api/v1/fda-claims.json` | 미국 FDA Warning Letter 단골 Drug Claim 및 21 CFR 701 체크리스트 |
+| `GET /api/v1/ingredients.json` | K-뷰티 국문 ↔ 표준 INCI · FDA UNII · EU 알레르겐(81종) · 식약처 기능성(36종) · 미국 OTC 주의(23종) 총 **554종** DB |
+| `GET /api/v1/mfds-rules.json` | 식약처 2026 표시광고법 · AI 가상 전문가 · 아동/임산부 · 숙취해소 실증 **40개** 룰셋 |
+| `GET /api/v1/kc-rules.json` | 의·식·주·아동·전파·생활화학 5대 법령 **36개** 품목군 판별 룰셋 |
+| `GET /api/v1/fda-claims.json` | 미국 FDA Warning Letter 단골 Drug Claim **18개** 및 21 CFR 701 체크리스트 **5개** |
 | `GET /api/v1/provenance.json` | 데이터셋 4종 SHA-256 무결성 해시·법령 출처·CC-BY-4.0 출처 귀속 매니페스트 |
 | `GET /openapi.json` | OpenAPI 3.1 표준 명세서 |
 | `GET /.well-known/agent-card.json` | A2A 자율 에이전트 탐색 카드 |

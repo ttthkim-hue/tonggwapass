@@ -157,7 +157,7 @@ export default function HomePage() {
             </div>
             <pre className="p-5 text-[13px] leading-relaxed overflow-x-auto text-slate-200">
               <code>{`$ curl -s ${SITE_CONFIG.siteUrl}/api/v1/ingredients.json | jq '.count'
-143
+554
 
 // MCP Tool Call: tonggwapass_convert_fda_inci
 {

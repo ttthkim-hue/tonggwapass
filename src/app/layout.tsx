@@ -82,7 +82,7 @@ export default function RootLayout({
         description:
           'Non-commercial open deterministic JSON datasets (CC-BY-4.0) for Korean KC/Radio/Children/Food-Contact import rules, 2026 MFDS advertising law & AI virtual expert ban, and K-Beauty KCID-to-INCI/UNII cosmetic ingredient mapping.',
         url: `${SITE_CONFIG.siteUrl}/api-docs/`,
-        version: '2.3.0',
+        version: '3.0.0',
         dateModified: SITE_CONFIG.updatedDate,
         isAccessibleForFree: true,
         license: 'https://creativecommons.org/licenses/by/4.0/',

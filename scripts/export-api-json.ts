@@ -13,13 +13,14 @@ const baseUrl = 'https://ttthkim-hue.github.io/tonggwapass';
 
 // 1. ingredients.json
 const ingredientsPayload = {
-  version: '1.1.0',
+  version: '3.0.0',
   updated,
   source: `${baseUrl}/fda-mocra/`,
-  license: 'Public reference dataset for automated pre-screening (attribution required)',
+  license: 'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',
   count: COSMETIC_INGREDIENTS_DB.length,
   euAllergenCount: COSMETIC_INGREDIENTS_DB.filter((i) => i.euAllergen).length,
   fdaOtcActiveCount: COSMETIC_INGREDIENTS_DB.filter((i) => i.fdaOtcActive).length,
+  mfdsFunctionalCount: COSMETIC_INGREDIENTS_DB.filter((i) => Boolean(i.mfdsFunctional)).length,
   ingredients: COSMETIC_INGREDIENTS_DB,
 };
 fs.writeFileSync(
@@ -30,9 +31,10 @@ fs.writeFileSync(
 
 // 2. mfds-rules.json
 const mfdsPayload = {
-  version: '1.1.0',
+  version: '3.0.0',
   updated,
   source: `${baseUrl}/mfds-check/`,
+  license: 'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',
   categories: MFDS_CATEGORY_LABELS,
   ruleCount: MFDS_RULES.length,
   rules: MFDS_RULES.map((r) => ({
@@ -56,9 +58,10 @@ fs.writeFileSync(
 
 // 3. kc-rules.json
 const kcPayload = {
-  version: '1.1.0',
+  version: '3.0.0',
   updated,
   source: `${baseUrl}/kc-label/`,
+  license: 'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',
   labelTemplates: LABEL_CATEGORY_FIELDS,
   ruleGroups: KC_RULE_GROUPS,
   officialPortals: {
@@ -76,9 +79,10 @@ fs.writeFileSync(
 
 // 4. fda-claims.json
 const fdaPayload = {
-  version: '1.1.0',
+  version: '3.0.0',
   updated,
   source: `${baseUrl}/fda-mocra/`,
+  license: 'CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/)',
   ruleCount: FDA_DRUG_CLAIM_RULES.length,
   drugClaimRules: FDA_DRUG_CLAIM_RULES.map((r) => ({
     id: r.id,

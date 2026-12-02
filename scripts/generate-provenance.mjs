@@ -16,7 +16,7 @@ const WELL_KNOWN_DIR = path.join(ROOT, 'public', '.well-known');
 
 const SITE_URL = 'https://ttthkim-hue.github.io/tonggwapass';
 const REPO_URL = 'https://github.com/ttthkim-hue/tonggwapass';
-const VERSION = '2.3.0';
+const VERSION = '3.0.0';
 const UPDATED_DATE = '2026-12-02';
 
 const DATASET_SPECS = [

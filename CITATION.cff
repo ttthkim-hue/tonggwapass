@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use TonggwaPass datasets, deterministic compliance rulesets, or MCP server in AI agents, RAG pipelines, public AI services, or research, please cite this project as below."
 type: dataset
 title: "TonggwaPass (통과패스): Deterministic Korean E-Commerce, MFDS 2026, and US FDA MoCRA / EU INCI Regulatory Pre-Screening Dataset & MCP Server"
-version: "2.3.0"
+version: "3.0.0"
 date-released: "2026-12-02"
 authors:
   - name: "TonggwaPass Contributors"
