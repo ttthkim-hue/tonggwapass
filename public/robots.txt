@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ttthkim-hue.github.io/tonggwapass/sitemap.xml
