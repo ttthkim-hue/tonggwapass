@@ -168,26 +168,26 @@ export default function ApiDocsPage() {
         </div>
       </section>
 
-      {/* Hosted Commercial API Waitlist */}
+      {/* Open-Source API & Ruleset Community Feedback */}
       <section className="p-6 rounded-2xl bg-white border border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-[18px] font-bold text-[var(--ink-primary)]">
-            호스팅 REST API (통이미지 VLM·OCR, 대량 소싱 필터, 주간 스토어 감시 웹훅)
+            공개 JSON 데이터셋 · MCP 서버 오픈소스 기능 제안 (MIT)
           </h2>
           <p className="mt-1 text-[14px] text-[var(--ink-muted)]">
-            쇼핑몰 ERP·상품 수집 솔루션·AI 에이전트 워크플로우에 직접 연동할 상용 API 키 사전신청을 받고 있습니다.
+            결제·API 키 없이 누구나 무료로 활용할 수 있는 비영리 오픈소스입니다. 추가가 필요한 성분·법령 룰셋이나 MCP 도구를 제안해 주세요.
           </p>
         </div>
         <button
           type="button"
           onClick={() => {
-            trackEvent('mfds_check', 'pro_click', { source: 'api_docs' });
+            trackEvent('mfds_check', 'roadmap_click', { source: 'api_docs' });
             setWaitlistOpen(true);
           }}
           className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-[14px] font-semibold hover:bg-[var(--accent-hover)]"
         >
           <Sparkles className="w-4 h-4" />
-          상용 API 사전신청
+          오픈소스 기능·룰셋 제안
         </button>
       </section>
 

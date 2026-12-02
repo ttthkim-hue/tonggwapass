@@ -262,8 +262,8 @@ export function KcLabelTool() {
     link.click();
   };
 
-  const openProModal = () => {
-    trackEvent('kc_label', 'pro_click');
+  const openRoadmapModal = () => {
+    trackEvent('kc_label', 'roadmap_click');
     setWaitlistOpen(true);
   };
 
@@ -628,11 +628,11 @@ export function KcLabelTool() {
 
               <button
                 type="button"
-                onClick={openProModal}
+                onClick={openRoadmapModal}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-[14px] font-semibold hover:bg-[var(--accent-hover)]"
               >
                 <Sparkles className="w-4 h-4" />
-                300DPI 인쇄용 벡터 PDF · 대량 엑셀 판별 (프로 신청)
+                300DPI 벡터 PDF · 대량 CSV 판별 (오픈소스 기능 제안)
               </button>
             </div>
           </div>

@@ -47,5 +47,6 @@ curl -s https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json | jq '
 
 제공 도구: `tonggwapass_check_kc_import`, `tonggwapass_audit_mfds_2026`, `tonggwapass_convert_fda_inci`
 
-## 4. 면책 고지
-본 프로젝트의 검수 결과와 공개 데이터셋은 공개 법령 및 가이드라인 기반의 1차 사전 스크리닝 참고 자료이며, 법적 최종 유권해석을 대체하지 않습니다.
+## 4. 비영리 오픈소스(MIT) 운영 원칙 및 면책 고지
+- **비영리·무료 오픈소스 (MIT License):** 본 프로젝트는 유료 결제, 구독 판매, 광고 배너, 제휴 마케팅 수익을 일체 운영하지 않는 100% 무료·비영리 공익 오픈소스 도구 및 공개 데이터셋입니다.
+- **면책 고지:** 본 프로젝트의 검수 결과와 공개 데이터셋은 공개 법령 및 가이드라인 기반의 1차 사전 스크리닝 참고 자료이며, 법적 최종 유권해석을 대체하지 않습니다.

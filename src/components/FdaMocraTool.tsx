@@ -325,7 +325,7 @@ export function FdaMocraTool() {
             </div>
             {result.mappedIngredients.length > 20 && (
               <p className="text-[13px] text-[var(--ink-muted)]">
-                무료 화면에서는 상위 20개 성분을 미리보기로 표시합니다. CSV 저장 또는 프로 버전에서 전성분을 확인할 수 있습니다.
+                화면에서는 상위 20개 성분을 미리보기로 표시합니다. 상단 CSV 저장 버튼으로 전성분을 무료로 내려받을 수 있습니다.
               </p>
             )}
           </div>
@@ -361,26 +361,26 @@ export function FdaMocraTool() {
             </div>
           </div>
 
-          {/* Pro Upgrade Bar */}
+          {/* Open-Source Roadmap Bar */}
           <div className="p-6 bg-[var(--bg-page)] border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-[15px] font-bold text-[var(--ink-primary)]">
-                단상자 PDF 도안 자동 검수 · Cosmetics Direct SPL XML 출력이 필요하신가요?
+                추가 INCI·UNII 성분 데이터 · 단상자 체크리스트 보강이 필요하신가요?
               </p>
               <p className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-                해외 인증 대행사(SKU당 50~300만 원) 대비 1/20 비용(SKU당 59,000원 / 월 149,000원)
+                결제·광고 없는 100% 무료 오픈소스(MIT) 프로젝트입니다. 누락 성분이나 수출 룰셋을 제안해 주세요.
               </p>
             </div>
             <button
               type="button"
               onClick={() => {
-                trackEvent('fda_mocra', 'pro_click');
+                trackEvent('fda_mocra', 'roadmap_click');
                 setWaitlistOpen(true);
               }}
               className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-[14px] font-semibold hover:bg-[var(--accent-hover)]"
             >
               <Sparkles className="w-4 h-4" />
-              수출 프로 사전신청
+              오픈소스 기능·성분 제안
             </button>
           </div>
         </section>

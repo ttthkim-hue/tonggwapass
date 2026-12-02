@@ -13,6 +13,9 @@ export function SiteFooter() {
             <p className="mt-2 text-[14px] text-[var(--ink-muted)] leading-relaxed">
               입력하신 상품명, 상세페이지 이미지, 전성분 정보는 외부 서버에 저장되지 않고 브라우저 안에서 즉시 처리됩니다.
             </p>
+            <p className="mt-2 text-[13px] font-medium text-[var(--ink-secondary)] leading-relaxed">
+              {SITE_CONFIG.nonCommercialNotice}
+            </p>
           </div>
 
           <div>
@@ -75,7 +78,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/guide/" className="hover:text-[var(--accent)]">
-                  면책 고지 및 프로 기능 사전신청
+                  면책 고지 및 오픈소스 로드맵
                 </Link>
               </li>
             </ul>

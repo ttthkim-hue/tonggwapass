@@ -87,14 +87,14 @@ export function SiteHeader() {
         </nav>
 
         <Link
-          href="/guide/#early-access"
+          href="/guide/#roadmap"
           className={`shrink-0 text-[14px] font-semibold px-4 py-2 rounded-lg ${
             darkHeader
               ? 'bg-white text-[#090E1A] hover:bg-slate-100'
               : 'bg-[var(--ink-primary)] text-white hover:bg-[#1e293b]'
           }`}
         >
-          프로 사전신청
+          기능 제안·알림
         </Link>
       </div>
 

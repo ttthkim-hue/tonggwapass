@@ -1,8 +1,8 @@
 import { SITE_CONFIG, TrackId } from './siteConfig';
 
-export interface WaitlistPayload {
+export interface FeedbackPayload {
   trackId: TrackId;
-  planChoice: 'monthly' | 'per_use';
+  priorityFocus: 'batch_local' | 'api_mcp';
   contact: string;
   role: string;
   note: string;
@@ -12,18 +12,18 @@ export interface WaitlistPayload {
 
 export interface TrackMetrics {
   freeRuns: number;
-  proClicks: number;
-  waitlistSubmits: number;
+  roadmapClicks: number;
+  feedbackSubmits: number;
 }
 
-const METRICS_STORAGE_KEY = 'tonggwapass_metrics_v1';
-const LEADS_STORAGE_KEY = 'tonggwapass_leads_v1';
+const METRICS_STORAGE_KEY = 'tonggwapass_metrics_v2';
+const FEEDBACK_STORAGE_KEY = 'tonggwapass_feedback_v2';
 
 function emptyMetrics(): Record<TrackId, TrackMetrics> {
   return {
-    kc_label: { freeRuns: 0, proClicks: 0, waitlistSubmits: 0 },
-    mfds_check: { freeRuns: 0, proClicks: 0, waitlistSubmits: 0 },
-    fda_mocra: { freeRuns: 0, proClicks: 0, waitlistSubmits: 0 },
+    kc_label: { freeRuns: 0, roadmapClicks: 0, feedbackSubmits: 0 },
+    mfds_check: { freeRuns: 0, roadmapClicks: 0, feedbackSubmits: 0 },
+    fda_mocra: { freeRuns: 0, roadmapClicks: 0, feedbackSubmits: 0 },
   };
 }
 
@@ -41,26 +41,36 @@ export function readLocalMetrics(): Record<TrackId, TrackMetrics> {
 
 export function trackEvent(
   trackId: TrackId,
-  eventType: 'free_run' | 'pro_click' | 'waitlist_submit',
+  eventType: 'free_run' | 'roadmap_click' | 'feedback_submit',
   meta?: Record<string, string | number>
 ): void {
   if (typeof window === 'undefined') return;
   try {
     const metrics = readLocalMetrics();
     if (eventType === 'free_run') metrics[trackId].freeRuns += 1;
-    if (eventType === 'pro_click') metrics[trackId].proClicks += 1;
-    if (eventType === 'waitlist_submit') metrics[trackId].waitlistSubmits += 1;
+    if (eventType === 'roadmap_click') metrics[trackId].roadmapClicks += 1;
+    if (eventType === 'feedback_submit') metrics[trackId].feedbackSubmits += 1;
     window.localStorage.setItem(METRICS_STORAGE_KEY, JSON.stringify(metrics));
 
-    if (SITE_CONFIG.leadWebhookUrl && eventType === 'pro_click') {
+    // Optional privacy-first zero-cookie GoatCounter event beacon when configured
+    const gc = (window as unknown as { goatcounter?: { count?: (opts: { path: string; title?: string; event?: boolean }) => void } }).goatcounter;
+    if (gc && typeof gc.count === 'function') {
+      gc.count({
+        path: `event/${trackId}/${eventType}`,
+        title: `${trackId}:${eventType}`,
+        event: true,
+      });
+    }
+
+    if (SITE_CONFIG.leadWebhookUrl && eventType === 'roadmap_click') {
       void fetch(SITE_CONFIG.leadWebhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `[통과패스 프로 클릭] ${trackId}`,
+          _subject: `[통과패스 오픈소스 관심] ${trackId}`,
           _template: 'table',
           _captcha: 'false',
-          type: 'event_click',
+          type: 'oss_interest_click',
           trackId,
           eventType,
           path: window.location.pathname,
@@ -75,17 +85,17 @@ export function trackEvent(
   }
 }
 
-export async function submitWaitlistLead(
-  payload: WaitlistPayload
+export async function submitFeedbackLead(
+  payload: FeedbackPayload
 ): Promise<{ delivered: 'webhook' | 'local_saved'; message: string }> {
-  trackEvent(payload.trackId, 'waitlist_submit', { planChoice: payload.planChoice });
+  trackEvent(payload.trackId, 'feedback_submit', { priorityFocus: payload.priorityFocus });
 
   if (typeof window !== 'undefined') {
     try {
-      const prevRaw = window.localStorage.getItem(LEADS_STORAGE_KEY);
-      const prev = prevRaw ? (JSON.parse(prevRaw) as WaitlistPayload[]) : [];
+      const prevRaw = window.localStorage.getItem(FEEDBACK_STORAGE_KEY);
+      const prev = prevRaw ? (JSON.parse(prevRaw) as FeedbackPayload[]) : [];
       prev.unshift(payload);
-      window.localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(prev.slice(0, 50)));
+      window.localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(prev.slice(0, 50)));
     } catch {
       // Ignore quota errors
     }
@@ -97,7 +107,7 @@ export async function submitWaitlistLead(
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `[통과패스 사전신청] ${payload.trackId} (${payload.planChoice})`,
+          _subject: `[통과패스 오픈소스 기능제안] ${payload.trackId} (${payload.priorityFocus})`,
           _template: 'table',
           _captcha: 'false',
           ...payload,
@@ -106,7 +116,8 @@ export async function submitWaitlistLead(
       if (response.ok) {
         return {
           delivered: 'webhook',
-          message: '사전신청이 정상 접수되었습니다. 정식 오픈 즉시 50% 할인 코드를 보내드립니다.',
+          message:
+            '기능 제안과 무료 업데이트 알림 신청이 정상 접수되었습니다. 오픈소스 차기 버전 반영 시 안내드리겠습니다.',
         };
       }
     } catch {
@@ -117,6 +128,6 @@ export async function submitWaitlistLead(
   return {
     delivered: 'local_saved',
     message:
-      '사전신청 정보가 저장되었습니다. 빠른 1:1 안내를 원하시면 아래 신청 내용 복사 또는 오픈채팅으로 바로 전달해 주세요.',
+      '기능 제안 내용이 브라우저에 저장되었습니다. 아래 내용 복사를 눌러 GitHub Issues로 바로 전달하실 수도 있습니다.',
   };
 }

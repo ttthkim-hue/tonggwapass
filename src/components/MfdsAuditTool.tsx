@@ -369,26 +369,26 @@ export function MfdsAuditTool() {
             </div>
           )}
 
-          {/* Pro Upgrade Bar */}
+          {/* Open-Source Roadmap Bar */}
           <div className="p-6 bg-[var(--bg-page)] border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p className="text-[15px] font-bold text-[var(--ink-primary)]">
-                긴 통이미지 전체 좌표 PDF · 쿠팡/스마트스토어 주간 자동 감시가 필요하신가요?
+                긴 통이미지 분할 OCR · 신규 식약처 금지 룰셋 추가가 필요하신가요?
               </p>
               <p className="text-[13px] text-[var(--ink-muted)] mt-0.5">
-                기존 건당 10만~49만 원 수작업 검수 대비 1/10 비용(월 59,000원 / 건당 9,900원)
+                결제·광고 없는 100% 무료 오픈소스(MIT) 프로젝트입니다. 필요한 기능을 제안해 주세요.
               </p>
             </div>
             <button
               type="button"
               onClick={() => {
-                trackEvent('mfds_check', 'pro_click');
+                trackEvent('mfds_check', 'roadmap_click');
                 setWaitlistOpen(true);
               }}
               className="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white text-[14px] font-semibold hover:bg-[var(--accent-hover)]"
             >
               <Sparkles className="w-4 h-4" />
-              프로 사전신청 (50% 할인)
+              오픈소스 기능 제안 · 알림
             </button>
           </div>
         </section>

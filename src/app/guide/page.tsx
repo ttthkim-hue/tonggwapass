@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PRO_PLANS, SITE_CONFIG, TrackId } from '@/lib/siteConfig';
+import { ROADMAP_TRACKS, SITE_CONFIG, TrackId } from '@/lib/siteConfig';
 import { trackEvent } from '@/lib/analytics';
 import { WaitlistModal } from '@/components/WaitlistModal';
 import { ExternalLink, ShieldCheck } from 'lucide-react';
@@ -15,38 +15,43 @@ export default function GuidePage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
       <section className="space-y-2">
         <h1 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--ink-primary)] leading-tight">
-          법령 출처, 면책 고지 및 프로 기능 사전신청
+          법령 출처, 면책 고지 및 오픈소스 로드맵
         </h1>
-        <p className="text-[15px] text-[var(--ink-muted)] max-w-[65ch]">
-          통과패스는 셀러와 브랜드의 실무 데이터를 서버로 전송하지 않는 로컬 우선 원칙과 공식 법령·표준 DB 기반의 투명한 판정 원칙을 지킵니다.
+        <p className="text-[15px] text-[var(--ink-muted)] max-w-[68ch]">
+          {SITE_CONFIG.nonCommercialNotice} 입력 데이터를 서버로 전송하지 않는 로컬 우선 원칙과 공식 법령·표준 DB 기반의 투명한 판정 원칙을 지킵니다.
         </p>
       </section>
 
-      {/* Early Access Pro Plans */}
-      <section id="early-access" className="space-y-5">
-        <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
-          프로 기능 사전신청 (얼리버드 50% 할인)
-        </h2>
+      {/* Open-Source Roadmap & Community Feedback */}
+      <section id="roadmap" className="space-y-5">
+        <div className="space-y-1">
+          <h2 className="text-[20px] font-bold tracking-[-0.02em] text-[var(--ink-primary)]">
+            오픈소스 차기 개발 로드맵 및 기능 제안 (100% 무료·MIT)
+          </h2>
+          <p className="text-[14px] text-[var(--ink-muted)]">
+            결제나 유료 구독 없이 오픈소스 커뮤니티 피드백만으로 차기 기능과 룰셋 업데이트 우선순위를 정합니다.
+          </p>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {TRACK_ORDER.map((id) => {
-            const plan = PRO_PLANS[id];
+            const track = ROADMAP_TRACKS[id];
             return (
               <div
                 key={id}
                 className="bg-white rounded-2xl border border-[var(--border-hairline)] p-6 flex flex-col justify-between gap-6"
               >
                 <div className="space-y-3">
-                  <h3 className="text-[17px] font-bold text-[var(--ink-primary)] leading-snug">
-                    {plan.title}
-                  </h3>
-                  <p className="text-[15px] font-extrabold text-[var(--accent)] tabular-nums">
-                    {plan.priceMonthly} · {plan.pricePerUse}
+                  <p className="text-[12px] font-bold text-[var(--accent)]">
+                    {track.badge}
                   </p>
-                  <p className="text-[13px] text-[var(--safe)] font-semibold">
-                    {plan.earlyBirdDiscount}
+                  <h3 className="text-[17px] font-bold text-[var(--ink-primary)] leading-snug">
+                    {track.title}
+                  </h3>
+                  <p className="text-[13px] text-[var(--ink-muted)] leading-relaxed">
+                    {track.subtitle}
                   </p>
                   <ul className="pt-2 space-y-2 text-[14px] text-[var(--ink-secondary)]">
-                    {plan.highlights.map((h) => (
+                    {track.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
                         <span className="font-bold text-[var(--accent)]">·</span>
                         <span>{h}</span>
@@ -58,12 +63,12 @@ export default function GuidePage() {
                 <button
                   type="button"
                   onClick={() => {
-                    trackEvent(id, 'pro_click', { from: 'guide_page' });
+                    trackEvent(id, 'roadmap_click', { from: 'guide_page' });
                     setSelectedTrack(id);
                   }}
                   className="w-full py-2.5 px-4 rounded-xl bg-[var(--ink-primary)] text-white text-[14px] font-semibold hover:bg-[#1e293b]"
                 >
-                  무료 사전신청하기
+                  기능 제안 · 업데이트 알림
                 </button>
               </div>
             );
@@ -76,13 +81,16 @@ export default function GuidePage() {
         <div className="bg-white rounded-2xl border border-[var(--border-hairline)] p-6 space-y-3">
           <div className="flex items-center gap-2 text-[var(--ink-primary)]">
             <ShieldCheck className="w-5 h-5 text-[var(--accent)]" />
-            <h2 className="text-[18px] font-bold">데이터 보안 및 로컬 처리 원칙</h2>
+            <h2 className="text-[18px] font-bold">비영리 운영 및 로컬 처리 원칙</h2>
           </div>
           <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed">
-            무료 검수 도구에 입력하신 상품명, 전성분 배합, 상세페이지 텍스트 및 OCR 업로드 이미지는 외부 서버로 전송되거나 저장되지 않으며, 전 과정이 사용자 브라우저 메모리 안에서만 처리됩니다.
+            통과패스는 MIT 라이선스로 공개된 100% 비영리 오픈소스 프로젝트입니다. 유료 결제, 구독 상품, 광고 배너, 제휴 마케팅 링크를 일체 운영하지 않습니다.
           </p>
           <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed">
-            사전신청 폼을 통해 직접 제출하신 연락처와 업종 정보만 출시 알림 및 50% 할인 코드 안내 목적으로 안전하게 전달됩니다.
+            검수 도구에 입력하신 상품명, 전성분 배합, 상세페이지 텍스트 및 OCR 업로드 이미지는 외부 서버로 전송되거나 저장되지 않으며, 전 과정이 사용자 브라우저 메모리 안에서만 처리됩니다.
+          </p>
+          <p className="text-[14px] text-[var(--ink-secondary)] leading-relaxed">
+            기능 제안 폼을 통해 직접 제출하신 이메일과 의견은 오픈소스 기능 개선 우선순위 참고 및 무료 업데이트 안내 목적으로만 사용됩니다.
           </p>
         </div>
 

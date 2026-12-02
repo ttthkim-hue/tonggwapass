@@ -121,6 +121,13 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }}
         />
+        {SITE_CONFIG.goatcounterEndpoint && (
+          <script
+            data-goatcounter={SITE_CONFIG.goatcounterEndpoint}
+            async
+            src="https://gc.zgo.at/count.js"
+          />
+        )}
       </head>
       <body className="min-h-screen flex flex-col">
         <SiteHeader />

@@ -176,7 +176,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Clean Closing Pre-Order CTA Band */}
+      {/* 5. Clean Closing Open-Source Roadmap CTA Band */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-8">
         <div className="rounded-3xl bg-[#090E1A] text-white px-6 py-12 sm:px-12 sm:py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 relative overflow-hidden">
           <div
@@ -189,18 +189,18 @@ export default function HomePage() {
           />
           <div className="relative z-10 space-y-2.5 max-w-2xl">
             <h2 className="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.03em] leading-tight">
-              대량 엑셀 판별, 주간 스토어 감시, 단상자 PDF 검수가 필요하신가요?
+              대량 CSV 판별, 300DPI 라벨 PDF, 신규 성분 DB가 필요하신가요?
             </h2>
             <p className="text-[15px] text-slate-300">
-              사전신청만 남겨두시면 정식 오픈 시 첫 3개월 50% 얼리버드 할인 혜택을 보내드립니다.
+              결제·광고 없는 100% 무료·비영리 오픈소스(MIT) 프로젝트입니다. 필요한 기능을 남겨주시면 차기 무료 업데이트 우선순위에 반영합니다.
             </p>
           </div>
           <div className="relative z-10 shrink-0">
             <Link
-              href="/guide/#early-access"
+              href="/guide/#roadmap"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#090E1A] text-[15px] font-bold hover:bg-slate-100"
             >
-              <span>프로 기능 무료 사전신청</span>
+              <span>오픈소스 기능 제안·알림</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
