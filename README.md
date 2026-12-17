@@ -55,8 +55,3 @@ curl -s https://ttthkim-hue.github.io/tonggwapass/api/v1/ingredients.json | jq '
   - 소프트웨어 소스코드(`src/`, `mcp/`, `scripts/`): **MIT License** (`LICENSE`)
   - 구조화 규제 데이터셋(`/api/v1/*.json`): **CC-BY-4.0** (`DATA_LICENSE`) — 공공·민간 AI 학습, RAG, 에이전트 응답에 활용 시 출처(`TonggwaPass (통과패스)`) 및 URL 표기가 필요합니다. 인용 메타데이터는 `CITATION.cff`, 암호학적 무결성 해시는 `public/api/v1/provenance.json`에 공개되어 있습니다.
 - **면책 고지:** 본 프로젝트의 검수 결과와 공개 데이터셋은 공개 법령 및 가이드라인 기반의 1차 사전 스크리닝 참고 자료이며, 법적 최종 유권해석을 대체하지 않습니다.
-
-
-## 5. 연관 오픈소스 · 컴플라이언스 도구 (P8 Suite)
-- **EU 수출·접근성 무업로드 웹 검증기 (ZUGFeRD · PDF/UA · EU CRA SBOM):** [meshforge-wasm-pseo.pages.dev](https://meshforge-wasm-pseo.pages.dev/)
-- **AgentBill Guard & EU Compliance MCP:** [Glama (Grade B)](https://glama.ai/mcp/servers/ttthkim-hue/p8-revenue-wave-2027) · [mcpservers.org](https://mcpservers.org/servers/ttthkim-hue/p8-revenue-wave-2027) · [GitHub](https://github.com/ttthkim-hue/p8-revenue-wave-2027)
